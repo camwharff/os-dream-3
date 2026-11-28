@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dsqbxv23ax7te"]
+
+[ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="1_bl32i"]
+[ext_resource type="Script" uid="uid://brwxbbt4xdbm5" path="res://scenes/components/door.gd" id="2_gm61j"]
+
+[node name="Door" unique_id=1189410240 instance=ExtResource("1_bl32i")]
+script = ExtResource("2_gm61j")
