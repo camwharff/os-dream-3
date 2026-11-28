@@ -22,16 +22,6 @@ var code_digits: Array[int]
 var lock_tries_left: int = 3
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func new_run(custom_seed: int = 0):
 	phase = 0
 	if custom_seed == 0:

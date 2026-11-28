@@ -17,7 +17,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if get_tree().current_scene.scene_file_path == TITLE:
 		return
-
 	if settings_menu:
 		settings_menu.queue_free()
 	elif panel.visible:
