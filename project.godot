@@ -25,6 +25,7 @@ SceneManager="*uid://dpdlv7wna0nxt"
 GameState="*uid://d16ti5eaoy454"
 GameSettings="*uid://ctfrfhqvov87"
 PauseMenu="*uid://de3pgpthfs0ye"
+CursorManager="*uid://cjklsuh0wwlov"
 
 [display]
 
@@ -35,6 +36,10 @@ window/stretch/mode="canvas_items"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/script-ide/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://divumnwnaf0a4"
 
 [physics]
 
