@@ -1,5 +1,5 @@
 class_name Hotspot
-extends Node2D
+extends Area2D
 
 signal clicked
 
@@ -13,20 +13,22 @@ var stat_changes: Dictionary[String, int] = {
 }
 var type: String = "npc"
 
+@onready var sprite: CanvasItem = get_node_or_null("Sprite2D")
+
 
 func _ready() -> void:
 	pass
 
 
-func _on_area_2d_mouse_entered() -> void:
+func _on_mouse_entered() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
-func _on_area_2d_mouse_exited() -> void:
+func _on_mouse_exited() -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
-func _on_area_2d_input_event(
+func _on_input_event(
 	_viewport: Node,
 	event: InputEvent,
 	_shape_idx: int,
@@ -43,3 +45,10 @@ func _use():
 		GameState.change_stat(stat, stat_changes[stat])
 	GameState.tick_time(time_cost)
 	clicked.emit()
+
+
+func _disable():
+	input_pickable = false
+	CursorManager.reset()
+	if sprite:
+		sprite.hide()
