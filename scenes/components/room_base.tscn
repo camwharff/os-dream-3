@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://802wkth0154l"]
+
+[ext_resource type="Script" uid="uid://co822crb3g1ww" path="res://scenes/components/room_base.gd" id="1_i7agy"]
+
+[node name="RoomBase" type="Node2D" unique_id=715117117]
+script = ExtResource("1_i7agy")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1059919827]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1890748927]
