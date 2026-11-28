@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c62nlaubrabif"]
+
+[ext_resource type="Script" uid="uid://dqf3q16q03sy2" path="res://scenes/components/hotspot.gd" id="1_5m07d"]
+
+[node name="Hotspot" type="Node2D" unique_id=1189410240]
+script = ExtResource("1_5m07d")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=725016457]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2055068483]
+polygon = PackedVector2Array(-20, -40, 28, -40, 28, 34, -28, 34)
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
