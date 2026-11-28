@@ -1,6 +1,11 @@
 extends Control
 
 
+func _ready() -> void:
+	$Music/MusicVol.value = GameSettings.music_vol
+	$SFX/SFXVol.value = GameSettings.sfx_vol
+	$Fullscreen.button_pressed = GameSettings.fullscreen
+
 
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
 	GameSettings.set_fullscreen(toggled_on)

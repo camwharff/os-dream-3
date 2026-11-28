@@ -3,6 +3,12 @@ extends Control
 const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
 var settings_menu: Control = null
 
+@onready var music_player: AudioStreamPlayer = $BGMusic
+
+
+func _ready() -> void:
+	GameSettings.apply_settings()
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
@@ -19,7 +25,7 @@ func _on_new_game_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	var settings_menu = SETTINGS_MENU.instantiate()
+	settings_menu = SETTINGS_MENU.instantiate()
 	add_child(settings_menu)
 	settings_menu.tree_exited.connect(
 		func():

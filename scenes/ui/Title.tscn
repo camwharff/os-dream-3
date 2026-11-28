@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://dxlvnm7ru05ju"]
 
 [ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/ui/title.gd" id="1_t6us6"]
+[ext_resource type="AudioStream" uid="uid://dkakpopniml3y" path="res://assets/audio/Vibing Over Venus.mp3" id="2_g80e2"]
 
 [node name="Title" type="Control" unique_id=365577083]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_t6us6")
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1179618547]
+stream = ExtResource("2_g80e2")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
 
 [node name="NewGame" type="Button" parent="." unique_id=270283264]
 layout_mode = 0
