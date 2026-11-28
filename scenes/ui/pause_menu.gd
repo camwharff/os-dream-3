@@ -13,10 +13,11 @@ func _ready():
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("Pause"):
+	if not event.is_action_pressed("ui_cancel"):
 		return
 	if get_tree().current_scene.scene_file_path == TITLE:
 		return
+
 	if settings_menu:
 		settings_menu.queue_free()
 	elif panel.visible:

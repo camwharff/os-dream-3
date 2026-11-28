@@ -15,7 +15,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if settings_menu:
 		settings_menu.queue_free()
-	get_viewport().set_input_as_handled()
+		get_viewport().set_input_as_handled()
 
 
 func _on_new_game_pressed() -> void:
