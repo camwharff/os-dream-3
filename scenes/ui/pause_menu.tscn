@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://de3pgpthfs0ye"]
+
+[ext_resource type="Script" uid="uid://np3o2yckflju" path="res://scenes/ui/pause_menu.gd" id="1_6tw0m"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=82876304]
+layer = 50
+script = ExtResource("1_6tw0m")
+
+[node name="Panel" type="Panel" parent="." unique_id=1069118807]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume" type="Button" parent="Panel" unique_id=839562234]
+layout_mode = 0
+offset_left = 872.0
+offset_top = 379.0
+offset_right = 1001.0
+offset_bottom = 432.0
+text = "Resume Game"
+
+[node name="Settings" type="Button" parent="Panel" unique_id=1254444374]
+layout_mode = 0
+offset_left = 877.0
+offset_top = 450.0
+offset_right = 1004.0
+offset_bottom = 508.0
+text = "Settings"
+
+[node name="QuitTitle" type="Button" parent="Panel" unique_id=1919707453]
+layout_mode = 0
+offset_left = 871.0
+offset_top = 525.0
+offset_right = 1012.0
+offset_bottom = 587.0
+text = "Quit to Title"
+
+[node name="Exit" type="Button" parent="Panel" unique_id=98816263]
+layout_mode = 0
+offset_left = 868.0
+offset_top = 608.0
+offset_right = 1007.0
+offset_bottom = 668.0
+text = "Close Game"
+
+[connection signal="pressed" from="Panel/Resume" to="." method="_close"]
+[connection signal="pressed" from="Panel/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Panel/QuitTitle" to="." method="_on_quit_title_pressed"]
+[connection signal="pressed" from="Panel/Exit" to="." method="_on_exit_pressed"]

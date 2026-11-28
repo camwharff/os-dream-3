@@ -1,6 +1,15 @@
 extends Control
 
 const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
+var settings_menu: Control = null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if settings_menu:
+		settings_menu.queue_free()
+	get_viewport().set_input_as_handled()
 
 
 func _on_new_game_pressed() -> void:
@@ -12,6 +21,10 @@ func _on_new_game_pressed() -> void:
 func _on_settings_pressed() -> void:
 	var settings_menu = SETTINGS_MENU.instantiate()
 	add_child(settings_menu)
+	settings_menu.tree_exited.connect(
+		func():
+			settings_menu = null,
+	)
 
 
 func _on_quit_pressed() -> void:

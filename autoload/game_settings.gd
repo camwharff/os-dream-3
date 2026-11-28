@@ -1,6 +1,6 @@
 extends Node
 
-const PATH: String = "user://settings.cgf"
+const PATH: String = "user://game_settings.cgf"
 
 var music_vol: float = 0.5
 var sfx_vol: float = 0.5

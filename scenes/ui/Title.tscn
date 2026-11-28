@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dxlvnm7ru05ju"]
 
-[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/ui/title.gd" id="1_nb57w"]
+[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/ui/title.gd" id="1_t6us6"]
 
 [node name="Title" type="Control" unique_id=365577083]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_nb57w")
+script = ExtResource("1_t6us6")
 
 [node name="NewGame" type="Button" parent="." unique_id=270283264]
 layout_mode = 0
