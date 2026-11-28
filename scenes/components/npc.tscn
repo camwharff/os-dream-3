@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b3aah1u5j5h5n"]
+
+[ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="1_hhadp"]
+[ext_resource type="Script" uid="uid://cmq254digu7vk" path="res://scenes/components/npc.gd" id="2_t8du4"]
+
+[node name="Npc" unique_id=1189410240 instance=ExtResource("1_hhadp")]
+script = ExtResource("2_t8du4")

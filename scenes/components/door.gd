@@ -3,14 +3,18 @@ extends Hotspot
 var target: String = ""
 
 
-func _on_area_2d_input_event(
-	viewport: Node,
-	event: InputEvent,
-	shape_idx: int,
-) -> void:
-	super(viewport, event, shape_idx)
-	if (
-		event is InputEventMouseButton
-		and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
-	):
-		SceneManager.go_to(target)
+func _ready() -> void:
+	super()
+
+
+func _on_area_2d_mouse_entered() -> void:
+	CursorManager.set_cursor("location_select")
+
+
+func _on_area_2d_mouse_exited() -> void:
+	CursorManager.reset()
+
+
+func _use():
+	super()
+	SceneManager.go_to(target)

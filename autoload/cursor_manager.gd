@@ -3,6 +3,7 @@ extends Node
 const CONFIG_PATH: String = "res://data/configs/cursors.cfg"
 
 var _cursors: Dictionary = { }
+var _custom_cursor: bool = false
 
 
 func _ready() -> void:
@@ -32,3 +33,34 @@ func _ready() -> void:
 				cursor_data.shape,
 				cursor_data.hotspot,
 			)
+
+
+func _restore_default():
+	if _custom_cursor and _cursors.has("default"):
+		var d: Dictionary = _cursors["default"]
+		Input.set_custom_mouse_cursor(d.texture, Input.CURSOR_ARROW, d.hotspot)
+	_custom_cursor = false
+
+
+func set_cursor(cursor_name: String):
+	if not _cursors.has(cursor_name):
+		push_warning("Unknown cursor: %s" % cursor_name)
+		return
+
+	var cursor_data: Dictionary = _cursors[cursor_name]
+	if cursor_data.shape >= 0:
+		_restore_default()
+		Input.set_default_cursor_shape(cursor_data.shape)
+	else:
+		Input.set_custom_mouse_cursor(
+			cursor_data.texture,
+			Input.CURSOR_ARROW,
+			cursor_data.hotspot,
+		)
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		_custom_cursor = true
+
+
+func reset() -> void:
+	_restore_default()
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)

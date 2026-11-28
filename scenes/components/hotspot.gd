@@ -3,7 +3,7 @@ extends Node2D
 
 signal clicked
 
-var id: String = "none"
+var id: String = "gogi"
 var time_cost: int = 0
 var stat_changes: Dictionary[String, int] = {
 	"energy": 0,
@@ -11,7 +11,11 @@ var stat_changes: Dictionary[String, int] = {
 	"sanity": 0,
 	"stress": 0,
 }
-var type: String = "task"
+var type: String = "npc"
+
+
+func _ready() -> void:
+	pass
 
 
 func _on_area_2d_mouse_entered() -> void:
@@ -31,7 +35,11 @@ func _on_area_2d_input_event(
 		event is InputEventMouseButton
 		and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
 	):
-		for stat in stat_changes:
-			GameState.change_stat(stat, stat_changes[stat])
-		GameState.tick_time(time_cost)
-		clicked.emit()
+		_use()
+
+
+func _use():
+	for stat in stat_changes:
+		GameState.change_stat(stat, stat_changes[stat])
+	GameState.tick_time(time_cost)
+	clicked.emit()
