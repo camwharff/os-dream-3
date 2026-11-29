@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cqo8xnq7rgbwg"]
 
 [ext_resource type="PackedScene" uid="uid://802wkth0154l" path="res://scenes/components/room_base.tscn" id="1_gl68h"]
+[ext_resource type="Script" uid="uid://bw2k8vweaxmhs" path="res://scenes/rooms/elevator.gd" id="2_83lgo"]
 [ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="2_er51d"]
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_83lgo"]
+[ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="5_83lgo"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5, 0.5, 0.5, 1, 0.5, 0.5, 0.5, 1)
@@ -17,6 +19,7 @@ height = 1080
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6trje"]
 
 [node name="Elevator" unique_id=715117117 instance=ExtResource("1_gl68h")]
+script = ExtResource("2_83lgo")
 
 [node name="Background" parent="." index="0" unique_id=1059919827]
 position = Vector2(960, 540)
@@ -36,6 +39,7 @@ scale = Vector2(76, 90.99999)
 texture = SubResource("PlaceholderTexture2D_4p0ob")
 
 [node name="Courtyard" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="1" unique_id=1189410240 instance=ExtResource("3_83lgo")]
+unique_name_in_owner = true
 position = Vector2(340, 630)
 metadata/_edit_group_ = true
 
@@ -48,5 +52,38 @@ position = Vector2(1, -4.499981)
 scale = Vector2(105.5, 192.99997)
 texture = SubResource("PlaceholderTexture2D_6trje")
 
+[node name="Office" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="2" unique_id=1090057900 instance=ExtResource("3_83lgo")]
+unique_name_in_owner = true
+position = Vector2(1297, 616)
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" parent="Hotspots/Office" index="0" unique_id=2055068483]
+position = Vector2(631, 150)
+polygon = PackedVector2Array(-687, -253, -576, -252, -568, -58, -692, -57)
+
+[node name="Sprite2D" type="Sprite2D" parent="Hotspots/Office" index="1" unique_id=1814306678]
+position = Vector2(1, -4.499981)
+scale = Vector2(105.5, 192.99997)
+texture = SubResource("PlaceholderTexture2D_6trje")
+
+[node name="Meadow" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="3" unique_id=631158825 instance=ExtResource("3_83lgo")]
+unique_name_in_owner = true
+position = Vector2(844, 611)
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" parent="Hotspots/Meadow" index="0" unique_id=2055068483]
+position = Vector2(631, 150)
+polygon = PackedVector2Array(-687, -253, -576, -252, -568, -58, -692, -57)
+
+[node name="Sprite2D" type="Sprite2D" parent="Hotspots/Meadow" index="1" unique_id=1162404473]
+position = Vector2(1, -4.499981)
+scale = Vector2(105.5, 192.99997)
+texture = SubResource("PlaceholderTexture2D_6trje")
+
+[node name="SunClock" parent="." index="2" unique_id=2124473702 instance=ExtResource("5_83lgo")]
+position = Vector2(658, 272)
+
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Courtyard"]
+[editable path="Hotspots/Office"]
+[editable path="Hotspots/Meadow"]

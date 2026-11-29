@@ -21,7 +21,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_new_game_pressed() -> void:
 	GameState.new_run()
-	SceneManager.go_to("courtyard")
 
 
 func _on_settings_pressed() -> void:

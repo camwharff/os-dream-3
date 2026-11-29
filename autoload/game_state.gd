@@ -1,7 +1,9 @@
 extends Node
 
-signal time_up
+signal phase_end(ph: int)
 signal time_changed
+
+const END_PHASE = 2
 
 var phase: int
 var game_seed: int
@@ -21,6 +23,12 @@ var puzzle_results: Dictionary[String, bool] = {
 var code_digits: Array[int]
 var lock_tries_left: int = 3
 
+var phase_data: Dictionary[int, Dictionary] = {
+	0: { "entry": "courtyard", "time": 4 },
+	1: { "entry": "bedroom", "time": 4 },
+	2: { "entry": "meadow", "time": 4 },
+}
+
 
 func new_run(custom_seed: int = 0):
 	phase = 0
@@ -30,7 +38,7 @@ func new_run(custom_seed: int = 0):
 		game_seed = custom_seed
 	rng.seed = game_seed
 	stats = { "energy": 0, "happiness": 0, "sanity": 0, "stress": 0 }
-	time_left = 0
+	time_left = phase_data[phase].time
 	puzzle_results = {
 		"matching": false,
 		"minesweeper": false,
@@ -42,6 +50,7 @@ func new_run(custom_seed: int = 0):
 		rng.randi_range(1, 9),
 	]
 	lock_tries_left = 3
+	SceneManager.go_to(phase_data[phase].entry)
 
 
 func change_stat(stat: String, amount: int):
@@ -52,4 +61,14 @@ func tick_time(amount: int):
 	time_left -= amount
 	time_changed.emit()
 	if time_left <= 0:
-		time_up.emit()
+		phase_end.emit(phase)
+		_advance_phase()
+
+
+func _advance_phase():
+	if phase == END_PHASE:
+		SceneManager.go_to("secret")
+		return
+	phase += 1
+	SceneManager.go_to(phase_data[phase].entry)
+	time_left = phase_data[phase].time

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bxei50psjh3r6"]
+
+[ext_resource type="Script" uid="uid://d16436kgmg3uq" path="res://sun_clock.gd" id="1_r4vhy"]
+[ext_resource type="Texture2D" uid="uid://bfc6dxx5vlwlb" path="res://assets/art/clocks/12-0 Clock 2x2.png" id="2_qwybs"]
+[ext_resource type="Texture2D" uid="uid://duv1e32knnerc" path="res://assets/art/clocks/12-1 Clock 2x2.png" id="3_uvijk"]
+[ext_resource type="Texture2D" uid="uid://dv62nb008okxh" path="res://assets/art/clocks/12-2 Clock 2x2.png" id="4_m2r72"]
+[ext_resource type="Texture2D" uid="uid://brh6h8ejwo3y6" path="res://assets/art/clocks/12-3 Clock 2x2.png" id="5_0ynak"]
+[ext_resource type="Texture2D" uid="uid://cl5o0wl8xmvn1" path="res://assets/art/clocks/12-4 Clock 2x2.png" id="6_gm0gd"]
+[ext_resource type="Texture2D" uid="uid://q2hcy4t5v74b" path="res://assets/art/clocks/12-5 Clock 2x2.png" id="7_qaj22"]
+[ext_resource type="Texture2D" uid="uid://dp3s3nm0neae" path="res://assets/art/clocks/12-6 Clock 2x2.png" id="8_j0p57"]
+[ext_resource type="Texture2D" uid="uid://l34oqu6uw1li" path="res://assets/art/clocks/12-7 Clock 2x2.png" id="9_rj7ff"]
+[ext_resource type="Texture2D" uid="uid://cpekaang4v6xs" path="res://assets/art/clocks/12-8 Clock 2x2.png" id="10_jwkbx"]
+[ext_resource type="Texture2D" uid="uid://c7ikgkuw3vvor" path="res://assets/art/clocks/12-9 Clock 2x2.png" id="11_yfouv"]
+[ext_resource type="Texture2D" uid="uid://cr7l6pw7c16hi" path="res://assets/art/clocks/12-10 Clock 2x2.png" id="12_14adw"]
+[ext_resource type="Texture2D" uid="uid://k4b3y6apw2iq" path="res://assets/art/clocks/12-11 Clock 2x2.png" id="13_oiobo"]
+[ext_resource type="Texture2D" uid="uid://jxsoqjxmfm21" path="res://assets/art/clocks/12-12 Clock 2x2.png" id="14_iftio"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4p0ob"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qwybs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_uvijk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m2r72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0ynak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gm0gd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qaj22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j0p57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rj7ff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jwkbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_yfouv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_14adw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_oiobo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_iftio")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SunClock" type="Node2D" unique_id=2124473702]
+script = ExtResource("1_r4vhy")
+
+[node name="Clock" type="AnimatedSprite2D" parent="." unique_id=18977621]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_4p0ob")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://802wkth0154l" path="res://scenes/components/room_base.tscn" id="1_bmyai"]
 [ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="2_r0rfc"]
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_nufwx"]
+[ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="4_r0rfc"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5019608, 0.6156863, 0.5019608, 1, 0.5019608, 0.6156863, 0.5019608, 1)
@@ -47,6 +48,9 @@ polygon = PackedVector2Array(-687, -253, -576, -252, -568, -58, -692, -57)
 position = Vector2(1, -4.499981)
 scale = Vector2(105.5, 192.99997)
 texture = SubResource("PlaceholderTexture2D_6trje")
+
+[node name="SunClock" parent="." index="2" unique_id=2124473702 instance=ExtResource("4_r0rfc")]
+position = Vector2(1083, 310)
 
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Courtyard"]

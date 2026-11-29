@@ -5,6 +5,7 @@ extends Hotspot
 
 func _ready() -> void:
 	super()
+	time_cost = 0
 
 
 func _on_mouse_entered() -> void:
