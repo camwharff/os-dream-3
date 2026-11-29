@@ -1,6 +1,6 @@
 extends Hotspot
 
-var dialogue: Variant = 'secret'
+var dialogues: Dictionary = { "title": 'gogi_title', "secret": 'secret' }
 
 
 func _ready() -> void:
@@ -19,4 +19,4 @@ func _use():
 	super()
 	if Dialogic.current_timeline != null:
 		return
-	Dialogic.start(dialogue)
+	Dialogic.start(dialogues[SceneManager.curr_scene])

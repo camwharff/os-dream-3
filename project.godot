@@ -35,6 +35,7 @@ directories/dch_directory={
 "gogi": "res://data/npcs/gogi.dch"
 }
 directories/dtl_directory={
+"gogi_title": "res://data/dialogue/gogi_title.dtl",
 "secret": "res://data/dialogue/secret.dtl"
 }
 layout/style_directory={}
@@ -73,6 +74,7 @@ audio/channel_defaults={
 }
 }
 glossary/default_case_sensitive=true
+variables={}
 
 [display]
 

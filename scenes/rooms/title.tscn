@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dxlvnm7ru05ju"]
 
-[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/rooms/title.gd" id="1_t6us6"]
-[ext_resource type="AudioStream" uid="uid://dkakpopniml3y" path="res://assets/audio/Vibing Over Venus.mp3" id="2_g80e2"]
-[ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="3_s1drf"]
-[ext_resource type="Texture2D" uid="uid://sdu6ksdcgvkh" path="res://assets/art/portraits/gogi.png" id="4_ve8eu"]
+[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/rooms/title.gd" id="1_nm0sr"]
+[ext_resource type="AudioStream" uid="uid://dkakpopniml3y" path="res://assets/audio/Vibing Over Venus.mp3" id="2_gox3e"]
+[ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="3_empn1"]
+[ext_resource type="Texture2D" uid="uid://sdu6ksdcgvkh" path="res://assets/art/portraits/gogi.png" id="4_vytx3"]
 
 [node name="Title" type="Control" unique_id=365577083]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_t6us6")
+script = ExtResource("1_nm0sr")
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1179618547]
-stream = ExtResource("2_g80e2")
+stream = ExtResource("2_gox3e")
 autoplay = true
 bus = &"Music"
 parameters/looping = true
@@ -41,12 +41,12 @@ offset_right = 1088.0
 offset_bottom = 686.0
 text = "Quit"
 
-[node name="Gogi" parent="." unique_id=1189410240 instance=ExtResource("3_s1drf")]
+[node name="Gogi" parent="." unique_id=1189410240 instance=ExtResource("3_empn1")]
 
 [node name="Sprite2D" parent="Gogi" index="0" unique_id=1745951180]
 position = Vector2(173, 871.75006)
 scale = Vector2(0.08002645, 0.08122523)
-texture = ExtResource("4_ve8eu")
+texture = ExtResource("4_vytx3")
 
 [node name="CollisionPolygon2D" parent="Gogi" index="1" unique_id=2055068483]
 visible = false

@@ -1,0 +1,7 @@
+join gogi center [animation="Bounce In"]
+gogi: Bello my name is Gogi
+gogi: What is your name
+- my name is plonk
+	do SceneManager.go_to("secret")
+- my name is binga
+	do Debug.printy("Binga")
