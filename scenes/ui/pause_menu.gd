@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
-const TITLE: String = "res://scenes/ui/title.tscn"
+const TITLE: String = "title"
 
 @onready var panel: Panel = $Panel
 var settings_menu: Control = null

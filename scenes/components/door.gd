@@ -1,6 +1,6 @@
 extends Hotspot
 
-var target: String = ""
+@onready var target: String = name.to_lower()
 
 
 func _ready() -> void:
@@ -17,4 +17,5 @@ func _on_mouse_exited() -> void:
 
 func _use():
 	super()
+	print(target)
 	SceneManager.go_to(target)

@@ -21,8 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_new_game_pressed() -> void:
 	GameState.new_run()
-	# replace string with courtyard location (res://scenes/rooms/courtyard.tscn) when implemented
-	SceneManager.go_to("")
+	SceneManager.go_to("courtyard")
 
 
 func _on_settings_pressed() -> void:

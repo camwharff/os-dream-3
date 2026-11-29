@@ -1,4 +1,4 @@
 class_name RoomBase
 extends Node2D
 
-var variant: String = "default"
+@onready var room_id: String = name.to_lower()

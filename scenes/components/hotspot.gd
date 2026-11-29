@@ -4,7 +4,7 @@ extends Area2D
 signal clicked
 
 var id: String = "gogi"
-var time_cost: int = 0
+var time_cost: int = 1
 var stat_changes: Dictionary[String, int] = {
 	"energy": 1,
 	"happiness": 1,

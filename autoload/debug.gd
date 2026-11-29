@@ -35,7 +35,6 @@ func _update_data():
 
 
 func _get_option_ind(scene_name: String) -> int:
-	print("name: %s" % scene_name)
 	var opt = %Jump/OptionButton
 	for i in range(opt.item_count):
 		if opt.get_item_text(i) == scene_name:

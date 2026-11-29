@@ -10,6 +10,7 @@ content_margin_bottom = 20.0
 bg_color = Color(0, 0, 0, 0.39215687)
 
 [node name="Debug" type="PanelContainer" unique_id=2120955887]
+z_index = 75
 offset_left = 29.0
 offset_top = 22.0
 offset_right = 116.0
