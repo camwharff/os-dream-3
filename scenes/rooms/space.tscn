@@ -25,6 +25,7 @@ texture = SubResource("GradientTexture2D_v2e2t")
 
 [node name="Barrel" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="0" unique_id=691015200 instance=ExtResource("2_q4n02")]
 position = Vector2(546, 662)
+id = "barrel"
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" parent="Hotspots/Barrel" index="0" unique_id=2055068483]
@@ -38,6 +39,7 @@ texture = SubResource("PlaceholderTexture2D_4p0ob")
 
 [node name="Courtyard" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="1" unique_id=1189410240 instance=ExtResource("3_33ocu")]
 position = Vector2(340, 630)
+id = "space_to_courtyard"
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" parent="Hotspots/Courtyard" index="0" unique_id=2055068483]

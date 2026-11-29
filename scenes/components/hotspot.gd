@@ -3,21 +3,27 @@ extends Area2D
 
 signal clicked
 
-var id: String = "gogi"
-var time_cost: int = 1
-var stat_changes: Dictionary[String, int] = {
-	"energy": 1,
-	"happiness": 1,
-	"sanity": 1,
-	"stress": 1,
-}
-var type: String = "npc"
+@export var id: String = "gogi"
+var time_cost: int = 0
+var stat_changes: Dictionary = { }
+var type: String = "hotspot"
 
 @onready var sprite: CanvasItem = get_node_or_null("Sprite2D")
 
 
 func _ready() -> void:
-	pass
+	if not HotspotData.has_hotspot(id):
+		push_warning(
+			"No config entry for hotspot '%s' in %s"
+			% [id, owner.name if owner else name]
+		)
+	_load_data()
+
+
+func _load_data() -> void:
+	time_cost = HotspotData.get_value(id, "time_cost", 0)
+	stat_changes = HotspotData.get_value(id, "stat_changes", { })
+	type = HotspotData.get_value(id, "type", "hotspot")
 
 
 func _on_mouse_entered() -> void:
@@ -43,7 +49,8 @@ func _on_input_event(
 func _use():
 	for stat in stat_changes:
 		GameState.change_stat(stat, stat_changes[stat])
-	GameState.tick_time(time_cost)
+	if time_cost != 0:
+		GameState.tick_time(time_cost)
 	clicked.emit()
 
 

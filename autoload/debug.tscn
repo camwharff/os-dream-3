@@ -202,12 +202,12 @@ layout_mode = 2
 
 [node name="OptionButton" type="OptionButton" parent="Items/Jump" unique_id=735434798]
 layout_mode = 2
-item_count = 10
+item_count = 11
 popup/item_0/text = "title"
 popup/item_0/id = 0
 popup/item_1/text = "courtyard"
 popup/item_1/id = 1
-popup/item_2/text = "disco"
+popup/item_2/text = "nightclub"
 popup/item_2/id = 2
 popup/item_3/text = "space"
 popup/item_3/id = 3
@@ -223,6 +223,8 @@ popup/item_8/text = "court"
 popup/item_8/id = 8
 popup/item_9/text = "underwater"
 popup/item_9/id = 9
+popup/item_10/text = "secret"
+popup/item_10/id = 10
 
 [node name="Button" type="Button" parent="Items/Jump" unique_id=1519814936]
 layout_mode = 2

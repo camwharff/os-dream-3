@@ -1,10 +1,14 @@
 extends Hotspot
 
-var dialogues: Dictionary = { "title": 'gogi_title', "secret": 'secret' }
+var dialogues: Dictionary = { }
 
 
 func _ready() -> void:
 	super()
+
+
+func _load_data() -> void:
+	dialogues = HotspotData.get_value(id, "dialogues", { })
 
 
 func _on_mouse_entered() -> void:

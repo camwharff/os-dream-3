@@ -9,6 +9,11 @@ func _ready():
 	hide()
 
 
+func _process(_float):
+	if visible:
+		_update_data()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_debug"):
 		if visible:

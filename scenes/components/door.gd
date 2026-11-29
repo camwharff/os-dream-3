@@ -8,6 +8,10 @@ func _ready() -> void:
 	time_cost = 0
 
 
+func _load_data() -> void:
+	target = HotspotData.get_value(id, "target", "secret")
+
+
 func _on_mouse_entered() -> void:
 	CursorManager.set_cursor("location_select")
 
