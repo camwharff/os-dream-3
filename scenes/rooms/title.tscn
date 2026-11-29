@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxlvnm7ru05ju"]
 
-[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/ui/title.gd" id="1_t6us6"]
+[ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/rooms/title.gd" id="1_t6us6"]
 [ext_resource type="AudioStream" uid="uid://dkakpopniml3y" path="res://assets/audio/Vibing Over Venus.mp3" id="2_g80e2"]
 [ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="3_s1drf"]
 [ext_resource type="Texture2D" uid="uid://sdu6ksdcgvkh" path="res://assets/art/portraits/gogi.png" id="4_ve8eu"]

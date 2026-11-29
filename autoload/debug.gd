@@ -31,6 +31,17 @@ func _update_data():
 	%Minesweeper/Metric.button_pressed = GameState.puzzle_results["minesweeper"]
 	%Ordering/Metric.button_pressed = GameState.puzzle_results["ordering"]
 
+	%Jump/OptionButton.selected = _get_option_ind(SceneManager.curr_scene)
+
+
+func _get_option_ind(scene_name: String) -> int:
+	print("name: %s" % scene_name)
+	var opt = %Jump/OptionButton
+	for i in range(opt.item_count):
+		if opt.get_item_text(i) == scene_name:
+			return i
+	return -1
+
 
 func printy(text: String):
 	print(text)
@@ -80,5 +91,4 @@ func _on_jump_pressed() -> void:
 	var room: String = %Jump/OptionButton.get_item_text(
 		%Jump/OptionButton.selected
 	)
-	var path: String = "res://scenes/rooms/%s.tscn" % room
-	SceneManager.go_to(path)
+	SceneManager.go_to(room)

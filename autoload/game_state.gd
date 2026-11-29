@@ -45,7 +45,7 @@ func new_run(custom_seed: int = 0):
 
 
 func change_stat(stat: String, amount: int):
-	stats[stat] = amount
+	stats[stat] += amount
 
 
 func tick_time(amount: int):

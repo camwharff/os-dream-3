@@ -12,7 +12,7 @@ func _ready() -> void:
 	fade.modulate.a = 0.0
 
 
-func go_to(path: String, duration: float = 0.3):
+func go_to(room: String, duration: float = 0.3):
 	if is_trans:
 		return
 	is_trans = true
@@ -23,8 +23,9 @@ func go_to(path: String, duration: float = 0.3):
 	await tween.finished
 
 	prev_scene = curr_scene
-	curr_scene = path
-	get_tree().change_scene_to_file(curr_scene)
+	curr_scene = room
+	var path: String = "res://scenes/rooms/%s.tscn" % room
+	get_tree().change_scene_to_file(path)
 
 	tween = create_tween()
 	tween.tween_property(fade, "modulate:a", 0.0, duration)

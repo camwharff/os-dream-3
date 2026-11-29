@@ -8,6 +8,7 @@ var settings_menu: Control = null
 
 func _ready() -> void:
 	GameSettings.apply_settings()
+	SceneManager.curr_scene = "title"
 
 
 func _unhandled_input(event: InputEvent) -> void:
