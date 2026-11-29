@@ -7,7 +7,7 @@ var phase: int
 var game_seed: int
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var stats: Dictionary[String, int] = {
-	"energy": 0,
+	"energy": 1,
 	"happiness": 0,
 	"sanity": 0,
 	"stress": 0,

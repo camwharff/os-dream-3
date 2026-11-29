@@ -6,10 +6,10 @@ signal clicked
 var id: String = "gogi"
 var time_cost: int = 0
 var stat_changes: Dictionary[String, int] = {
-	"energy": 0,
-	"happiness": 0,
-	"sanity": 0,
-	"stress": 0,
+	"energy": 1,
+	"happiness": 1,
+	"sanity": 1,
+	"stress": 1,
 }
 var type: String = "npc"
 

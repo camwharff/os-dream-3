@@ -8,56 +8,69 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 
-	var time_label := Label.new()
-	time_label.text = "time left: %d" % GameState.time_left
-	%Data.add_child(time_label)
-	%Data.move_child(time_label, 0)
-
-	var stat_title := Label.new()
-	stat_title.text = "Stats"
-	%Data.add_child(stat_title)
-	%Data.move_child(stat_title, 1)
-
-	for stat in GameState.stats:
-		var new_stat := HBoxContainer.new()
-		var stat_label := Label.new()
-		var stat_setter := TextEdit.new()
-
-		stat_label.text = "%s: " % stat
-		stat_setter.text = str(GameState.stats[stat])
-		stat_setter.scroll_fit_content_width = true
-		stat_setter.scroll_fit_content_height = true
-
-		new_stat.add_child(stat_label)
-		new_stat.add_child(stat_setter)
-		%Data/Stats/Items.add_child(new_stat)
-
-	var flags_title := Label.new()
-	flags_title.text = "Flags"
-	%Data.add_child(flags_title)
-	%Data.move_child(flags_title, 3)
-
-	for flag in GameState.puzzle_results:
-		var new_flag := HBoxContainer.new()
-		var flag_label := Label.new()
-		var flag_setter := CheckBox.new()
-
-		flag_label.text = "%s: " % flag
-		flag_setter.toggle_mode = GameState.puzzle_results[flag]
-
-		new_flag.add_child(flag_label)
-		new_flag.add_child(flag_setter)
-		%Data/Flags/Items.add_child(new_flag)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_debug"):
 		if visible:
 			hide()
 		else:
+			_update_data()
 			show()
 		get_viewport().set_input_as_handled()
 
 
+func _update_data():
+	%Time/Metric.text = str(GameState.time_left)
+
+	%Energy/Metric.text = str(GameState.stats["energy"])
+	%Happiness/Metric.text = str(GameState.stats["happiness"])
+	%Sanity/Metric.text = str(GameState.stats["sanity"])
+	%Stress/Metric.text = str(GameState.stats["stress"])
+
+	%Matching/Metric.button_pressed = GameState.puzzle_results["matching"]
+	%Minesweeper/Metric.button_pressed = GameState.puzzle_results["minesweeper"]
+	%Ordering/Metric.button_pressed = GameState.puzzle_results["ordering"]
+
+
 func printy(text: String):
 	print(text)
+
+
+func _on_submit_time() -> void:
+	GameState.time_left = int(%Time/Metric.text)
+	print("time changed to %s" % %Time/Metric.text)
+
+
+func _on_submit_energy() -> void:
+	GameState.stats["energy"] = int(%Energy/Metric.text)
+	print("energy changed to %s" % %Energy/Metric.text)
+
+
+func _on_submit_happiness() -> void:
+	GameState.stats["happiness"] = int(%Happiness/Metric.text)
+	print("happiness changed to %s" % %Happiness/Metric.text)
+
+
+func _on_submit_sanity() -> void:
+	GameState.stats["sanity"] = int(%Sanity/Metric.text)
+	print("sanity changed to %s" % %Sanity/Metric.text)
+
+
+func _on_submit_stress() -> void:
+	GameState.stats["stress"] = int(%Stress/Metric.text)
+	print("stress changed to %s" % %Stress/Metric.text)
+
+
+func _on_submit_matching() -> void:
+	GameState.puzzle_results["matching"] = %Matching/Metric.button_pressed
+	print("matching changed to %s" % %Matching/Metric.button_pressed)
+
+
+func _on_submit_minesweeper() -> void:
+	GameState.puzzle_results["minesweeper"] = %Minesweeper/Metric.button_pressed
+	print("minesweeper changed to %s" % %Minesweeper/Metric.button_pressed)
+
+
+func _on_submit_ordering() -> void:
+	GameState.puzzle_results["ordering"] = %Ordering/Metric.button_pressed
+	print("ordering changed to %s" % %Ordering/Metric.button_pressed)

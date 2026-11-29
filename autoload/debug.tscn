@@ -25,37 +25,171 @@ layout_mode = 2
 layout_mode = 2
 text = "Data"
 
-[node name="DataMargin" type="MarginContainer" parent="Items" unique_id=1952848086]
+[node name="Indent" type="MarginContainer" parent="Items" unique_id=1952848086]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 
-[node name="Data" type="VBoxContainer" parent="Items/DataMargin" unique_id=692028051]
+[node name="Data" type="VBoxContainer" parent="Items/Indent" unique_id=692028051]
+layout_mode = 2
+
+[node name="Time" type="HBoxContainer" parent="Items/Indent/Data" unique_id=366644007]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Stats" type="MarginContainer" parent="Items/DataMargin/Data" unique_id=1525936487]
+[node name="Label" type="Label" parent="Items/Indent/Data/Time" unique_id=1112448241]
+layout_mode = 2
+text = "Time left: "
+
+[node name="Metric" type="TextEdit" parent="Items/Indent/Data/Time" unique_id=2025270976]
+layout_mode = 2
+placeholder_text = "0"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Time" unique_id=1652020260]
+layout_mode = 2
+text = "Submit"
+
+[node name="StatsLabel" type="Label" parent="Items/Indent/Data" unique_id=519429974]
+layout_mode = 2
+text = "Stats"
+
+[node name="Stats" type="MarginContainer" parent="Items/Indent/Data" unique_id=1525936487]
 z_index = 2
 layout_mode = 2
 theme_override_constants/margin_left = 20
 
-[node name="Items" type="VBoxContainer" parent="Items/DataMargin/Data/Stats" unique_id=79659046]
+[node name="Items" type="VBoxContainer" parent="Items/Indent/Data/Stats" unique_id=79659046]
 layout_mode = 2
 
-[node name="Flags" type="MarginContainer" parent="Items/DataMargin/Data" unique_id=225611929]
+[node name="Energy" type="HBoxContainer" parent="Items/Indent/Data/Stats/Items" unique_id=1732168004]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Stats/Items/Energy" unique_id=483370126]
+layout_mode = 2
+text = "Energy: "
+
+[node name="Metric" type="TextEdit" parent="Items/Indent/Data/Stats/Items/Energy" unique_id=648879229]
+layout_mode = 2
+placeholder_text = "0"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Stats/Items/Energy" unique_id=1264582068]
+layout_mode = 2
+text = "Submit"
+
+[node name="Happiness" type="HBoxContainer" parent="Items/Indent/Data/Stats/Items" unique_id=111119246]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Stats/Items/Happiness" unique_id=1603033487]
+layout_mode = 2
+text = "Happiness: "
+
+[node name="Metric" type="TextEdit" parent="Items/Indent/Data/Stats/Items/Happiness" unique_id=1799000558]
+layout_mode = 2
+placeholder_text = "0"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Stats/Items/Happiness" unique_id=1416758106]
+layout_mode = 2
+text = "Submit"
+
+[node name="Sanity" type="HBoxContainer" parent="Items/Indent/Data/Stats/Items" unique_id=1817608168]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Stats/Items/Sanity" unique_id=1954714984]
+layout_mode = 2
+text = "Sanity: "
+
+[node name="Metric" type="TextEdit" parent="Items/Indent/Data/Stats/Items/Sanity" unique_id=456450445]
+layout_mode = 2
+placeholder_text = "0"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Stats/Items/Sanity" unique_id=850707036]
+layout_mode = 2
+text = "Submit"
+
+[node name="Stress" type="HBoxContainer" parent="Items/Indent/Data/Stats/Items" unique_id=970709276]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Stats/Items/Stress" unique_id=1867869968]
+layout_mode = 2
+text = "Stress: "
+
+[node name="Metric" type="TextEdit" parent="Items/Indent/Data/Stats/Items/Stress" unique_id=390796313]
+layout_mode = 2
+placeholder_text = "0"
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Stats/Items/Stress" unique_id=862609099]
+layout_mode = 2
+text = "Submit"
+
+[node name="FlagsLabel" type="Label" parent="Items/Indent/Data" unique_id=143612810]
+layout_mode = 2
+text = "Flags"
+
+[node name="Flags" type="MarginContainer" parent="Items/Indent/Data" unique_id=225611929]
 z_index = 2
 layout_mode = 2
 theme_override_constants/margin_left = 20
 
-[node name="Items" type="VBoxContainer" parent="Items/DataMargin/Data/Flags" unique_id=435871328]
+[node name="Items" type="VBoxContainer" parent="Items/Indent/Data/Flags" unique_id=435871328]
 layout_mode = 2
 
-[node name="SettersLabel" type="Label" parent="Items" unique_id=29852619]
-layout_mode = 2
-text = "Setters"
-
-[node name="Setters" type="VBoxContainer" parent="Items" unique_id=1331869449]
+[node name="Matching" type="HBoxContainer" parent="Items/Indent/Data/Flags/Items" unique_id=1853382]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Flags/Items/Matching" unique_id=1820492023]
+layout_mode = 2
+text = "Matching: "
+
+[node name="Metric" type="CheckBox" parent="Items/Indent/Data/Flags/Items/Matching" unique_id=1799276419]
+layout_mode = 2
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Flags/Items/Matching" unique_id=148460903]
+layout_mode = 2
+text = "Submit"
+
+[node name="Minesweeper" type="HBoxContainer" parent="Items/Indent/Data/Flags/Items" unique_id=117820307]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Flags/Items/Minesweeper" unique_id=1082642138]
+layout_mode = 2
+text = "Minesweeper: "
+
+[node name="Metric" type="CheckBox" parent="Items/Indent/Data/Flags/Items/Minesweeper" unique_id=855348790]
+layout_mode = 2
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Flags/Items/Minesweeper" unique_id=1128123274]
+layout_mode = 2
+text = "Submit"
+
+[node name="Ordering" type="HBoxContainer" parent="Items/Indent/Data/Flags/Items" unique_id=1379970505]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Items/Indent/Data/Flags/Items/Ordering" unique_id=806027196]
+layout_mode = 2
+text = "Ordering: "
+
+[node name="Metric" type="CheckBox" parent="Items/Indent/Data/Flags/Items/Ordering" unique_id=538414727]
+layout_mode = 2
+
+[node name="Submit" type="Button" parent="Items/Indent/Data/Flags/Items/Ordering" unique_id=1862863683]
+layout_mode = 2
+text = "Submit"
 
 [node name="JumpLabel" type="Label" parent="Items" unique_id=1910509091]
 layout_mode = 2
@@ -91,3 +225,20 @@ popup/item_9/id = 9
 [node name="Button" type="Button" parent="Items/Jump" unique_id=1519814936]
 layout_mode = 2
 text = "Go"
+
+[connection signal="text_changed" from="Items/Indent/Data/Time/Metric" to="." method="_on_energy_text_set"]
+[connection signal="text_set" from="Items/Indent/Data/Time/Metric" to="." method="_on_time_text_set"]
+[connection signal="pressed" from="Items/Indent/Data/Time/Submit" to="." method="_on_submit_time"]
+[connection signal="text_set" from="Items/Indent/Data/Stats/Items/Energy/Metric" to="." method="_on_energy_text_set"]
+[connection signal="pressed" from="Items/Indent/Data/Stats/Items/Energy/Submit" to="." method="_on_submit_energy"]
+[connection signal="text_set" from="Items/Indent/Data/Stats/Items/Happiness/Metric" to="." method="_on_happiness_text_set"]
+[connection signal="pressed" from="Items/Indent/Data/Stats/Items/Happiness/Submit" to="." method="_on_submit_happiness"]
+[connection signal="text_set" from="Items/Indent/Data/Stats/Items/Sanity/Metric" to="." method="_on_sanity_text_set"]
+[connection signal="pressed" from="Items/Indent/Data/Stats/Items/Sanity/Submit" to="." method="_on_submit_sanity"]
+[connection signal="text_set" from="Items/Indent/Data/Stats/Items/Stress/Metric" to="." method="_on_stress_text_set"]
+[connection signal="pressed" from="Items/Indent/Data/Stats/Items/Stress/Submit" to="." method="_on_submit_stress"]
+[connection signal="toggled" from="Items/Indent/Data/Flags/Items/Matching/Metric" to="." method="_on_matching_toggled"]
+[connection signal="pressed" from="Items/Indent/Data/Flags/Items/Matching/Submit" to="." method="_on_submit_matching"]
+[connection signal="toggled" from="Items/Indent/Data/Flags/Items/Minesweeper/Metric" to="." method="_on_minesweeper_toggled"]
+[connection signal="pressed" from="Items/Indent/Data/Flags/Items/Minesweeper/Submit" to="." method="_on_submit_minesweeper"]
+[connection signal="pressed" from="Items/Indent/Data/Flags/Items/Ordering/Submit" to="." method="_on_submit_ordering"]
