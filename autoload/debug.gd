@@ -74,3 +74,11 @@ func _on_submit_minesweeper() -> void:
 func _on_submit_ordering() -> void:
 	GameState.puzzle_results["ordering"] = %Ordering/Metric.button_pressed
 	print("ordering changed to %s" % %Ordering/Metric.button_pressed)
+
+
+func _on_jump_pressed() -> void:
+	var room: String = %Jump/OptionButton.get_item_text(
+		%Jump/OptionButton.selected
+	)
+	var path: String = "res://scenes/rooms/%s.tscn" % room
+	SceneManager.go_to(path)

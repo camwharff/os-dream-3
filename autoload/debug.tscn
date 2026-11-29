@@ -196,30 +196,31 @@ layout_mode = 2
 text = "Jump"
 
 [node name="Jump" type="HBoxContainer" parent="Items" unique_id=1403352428]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="OptionButton" type="OptionButton" parent="Items/Jump" unique_id=735434798]
 layout_mode = 2
 item_count = 10
-popup/item_0/text = "Title"
+popup/item_0/text = "title"
 popup/item_0/id = 0
-popup/item_1/text = "Courtyard"
+popup/item_1/text = "courtyard"
 popup/item_1/id = 1
-popup/item_2/text = "Disco"
+popup/item_2/text = "disco"
 popup/item_2/id = 2
-popup/item_3/text = "Space"
+popup/item_3/text = "space"
 popup/item_3/id = 3
-popup/item_4/text = "Elevator"
+popup/item_4/text = "elevator"
 popup/item_4/id = 4
-popup/item_5/text = "Bedroom"
+popup/item_5/text = "bedroom"
 popup/item_5/id = 5
-popup/item_6/text = "Office"
+popup/item_6/text = "office"
 popup/item_6/id = 6
-popup/item_7/text = "Meadow"
+popup/item_7/text = "meadow"
 popup/item_7/id = 7
-popup/item_8/text = "Court"
+popup/item_8/text = "court"
 popup/item_8/id = 8
-popup/item_9/text = "Underwater"
+popup/item_9/text = "underwater"
 popup/item_9/id = 9
 
 [node name="Button" type="Button" parent="Items/Jump" unique_id=1519814936]
@@ -242,3 +243,4 @@ text = "Go"
 [connection signal="toggled" from="Items/Indent/Data/Flags/Items/Minesweeper/Metric" to="." method="_on_minesweeper_toggled"]
 [connection signal="pressed" from="Items/Indent/Data/Flags/Items/Minesweeper/Submit" to="." method="_on_submit_minesweeper"]
 [connection signal="pressed" from="Items/Indent/Data/Flags/Items/Ordering/Submit" to="." method="_on_submit_ordering"]
+[connection signal="pressed" from="Items/Jump/Button" to="." method="_on_jump_pressed"]
