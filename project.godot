@@ -29,6 +29,7 @@ CursorManager="*uid://cjklsuh0wwlov"
 Dialogic="*uid://ds2q0uclmolvu"
 Debug="*uid://byjsaenxujwmh"
 HotspotData="*uid://cqtxo2jpocds5"
+AudioManager="*uid://8k54s1ecvwcn"
 
 [dialogic]
 

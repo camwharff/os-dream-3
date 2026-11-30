@@ -3,12 +3,11 @@ extends Control
 const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
 var settings_menu: Control = null
 
-@onready var music_player: AudioStreamPlayer = $BGMusic
-
 
 func _ready() -> void:
 	GameSettings.apply_settings()
 	SceneManager.curr_scene = "title"
+	AudioManager.play_music("res://assets/audio/Vibing Over Venus.mp3")
 
 
 func _unhandled_input(event: InputEvent) -> void:

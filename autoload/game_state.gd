@@ -70,5 +70,5 @@ func _advance_phase():
 		SceneManager.go_to("secret")
 		return
 	phase += 1
-	SceneManager.go_to(phase_data[phase].entry)
+	SceneManager.go_to(phase_data[phase].entry, 3)
 	time_left = phase_data[phase].time

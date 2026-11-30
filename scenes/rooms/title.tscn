@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dxlvnm7ru05ju"]
 
 [ext_resource type="Script" uid="uid://c00wjf13cni7m" path="res://scenes/rooms/title.gd" id="1_nm0sr"]
-[ext_resource type="AudioStream" uid="uid://dkakpopniml3y" path="res://assets/audio/Vibing Over Venus.mp3" id="2_gox3e"]
 [ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="3_empn1"]
 [ext_resource type="Texture2D" uid="uid://sdu6ksdcgvkh" path="res://assets/art/portraits/gogi.png" id="4_vytx3"]
 
@@ -9,12 +8,6 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_nm0sr")
-
-[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1179618547]
-stream = ExtResource("2_gox3e")
-autoplay = true
-bus = &"Music"
-parameters/looping = true
 
 [node name="NewGame" type="Button" parent="." unique_id=270283264]
 layout_mode = 0
