@@ -1,6 +1,10 @@
 extends Node
 
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func play_music(path: String):
 	$Music.stream = load(path)
 	$Music.play()

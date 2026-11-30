@@ -7,6 +7,7 @@ signal clicked
 var time_cost: int = 0
 var stat_changes: Dictionary = { }
 var type: String = "hotspot"
+var single: bool = true
 
 @onready var sprite: CanvasItem = get_node_or_null("Sprite2D")
 
@@ -24,6 +25,7 @@ func _load_data() -> void:
 	time_cost = HotspotData.get_value(id, "time_cost", 0)
 	stat_changes = HotspotData.get_value(id, "stat_changes", { })
 	type = HotspotData.get_value(id, "type", "hotspot")
+	single = HotspotData.get_value(id, "single", true)
 
 
 func _on_mouse_entered() -> void:
@@ -51,6 +53,8 @@ func _use():
 		GameState.change_stat(stat, stat_changes[stat])
 	if time_cost != 0:
 		GameState.tick_time(time_cost)
+	if single:
+		hide()
 	clicked.emit()
 
 

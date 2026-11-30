@@ -42,7 +42,6 @@ scale = Vector2(0.08002645, 0.08122523)
 texture = ExtResource("4_vytx3")
 
 [node name="CollisionPolygon2D" parent="Gogi" index="1" unique_id=2055068483]
-visible = false
 position = Vector2(-95.440155, -583.8696)
 scale = Vector2(1.7165178, 1.6317568)
 polygon = PackedVector2Array(83.56462, 792.31757, 226.29544, 787.4149, 229.7909, 988.4253, 96.38126, 990.8766)

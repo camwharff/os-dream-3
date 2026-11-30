@@ -5,6 +5,7 @@ var dialogues: Dictionary = { }
 
 func _ready() -> void:
 	super()
+	single = false
 
 
 func _load_data() -> void:

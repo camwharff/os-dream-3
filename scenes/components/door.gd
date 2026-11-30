@@ -5,7 +5,7 @@ extends Hotspot
 
 func _ready() -> void:
 	super()
-	time_cost = 0
+	single = false
 
 
 func _load_data() -> void:
