@@ -33,3 +33,5 @@ func go_to(room: String, duration: float = 0.3):
 
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	is_trans = false
+
+	CursorManager.reset()

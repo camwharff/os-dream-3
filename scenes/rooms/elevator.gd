@@ -1,10 +1,11 @@
 extends RoomBase
 
+const PHONE_POPUP := preload("res://scenes/ui/phone_screen.tscn")
+
 @onready var courtyard_door = %Courtyard
 @onready var office_door = %Office
 @onready var meadow_door = %Meadow
 @onready var door = %Door
-@onready var phone_screen = %PhoneScreen
 
 var active
 
@@ -23,10 +24,7 @@ func _open_door():
 	door.play("open")
 
 
-func _on_message_clicked() -> void:
-	phone_screen.hide()
-	_open_door()
-
-
 func _on_phone_clicked() -> void:
-	phone_screen.show()
+	var popup := PHONE_POPUP.instantiate()
+	add_child(popup)
+	popup.sent.connect(_open_door)
