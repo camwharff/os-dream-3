@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://nb3w6hw2q6an"]
+
+[ext_resource type="Script" uid="uid://dwyt5laj3kdtp" path="res://scenes/puzzles/matching.gd" id="1_y2bhe"]
+
+[node name="Matching" type="Node2D" unique_id=185211069]
+script = ExtResource("1_y2bhe")

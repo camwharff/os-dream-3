@@ -1,6 +1,6 @@
 extends Control
 
-const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
+var setting_menu_res: PackedScene = null
 var settings_menu: Control = null
 
 
@@ -15,6 +15,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if settings_menu:
 		settings_menu.queue_free()
+		Dimmer.dim_screen(false)
 		get_viewport().set_input_as_handled()
 
 
@@ -23,7 +24,9 @@ func _on_new_game_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	settings_menu = SETTINGS_MENU.instantiate()
+	setting_menu_res = load("res://scenes/ui/settings_menu.tscn")
+	settings_menu = setting_menu_res.instantiate()
+	Dimmer.dim_screen(true)
 	add_child(settings_menu)
 	settings_menu.tree_exited.connect(
 		func():

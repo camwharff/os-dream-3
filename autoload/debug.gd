@@ -32,9 +32,15 @@ func _update_data():
 	%Sanity/Metric.text = str(GameState.stats["sanity"])
 	%Stress/Metric.text = str(GameState.stats["stress"])
 
-	%Matching/Metric.button_pressed = GameState.puzzle_results["matching"]
-	%Minesweeper/Metric.button_pressed = GameState.puzzle_results["minesweeper"]
-	%Ordering/Metric.button_pressed = GameState.puzzle_results["ordering"]
+	%Matching/Metric.button_pressed = GameState \
+			.puzzle_results["matching"] \
+			.result
+	%Minesweeper/Metric.button_pressed = GameState \
+			.puzzle_results["minesweeper"] \
+			.result
+	%Ordering/Metric.button_pressed = GameState \
+			.puzzle_results["ordering"] \
+			.result
 
 	%Jump/OptionButton.selected = _get_option_ind(SceneManager.curr_scene)
 

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dfapxjjvpw7or"]
+
+[ext_resource type="Script" uid="uid://2pixklii5jp2" path="res://scenes/puzzles/ordering.gd" id="1_6gnwk"]
+
+[node name="Ordering" type="Node2D" unique_id=1583377336]
+script = ExtResource("1_6gnwk")

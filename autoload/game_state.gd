@@ -15,10 +15,10 @@ var stats: Dictionary[String, int] = {
 	"stress": 0,
 }
 var time_left: int
-var puzzle_results: Dictionary[String, bool] = {
-	"matching": false,
-	"minesweeper": false,
-	"ordering": false,
+var puzzle_results: Dictionary = {
+	"matching": { "result": false, "complete": false },
+	"minesweeper": { "result": false, "complete": false },
+	"ordering": { "result": false, "complete": false },
 }
 var code_digits: Array[int]
 var lock_tries_left: int = 3
@@ -40,9 +40,9 @@ func new_run(custom_seed: int = 0):
 	stats = { "energy": 0, "happiness": 0, "sanity": 0, "stress": 0 }
 	time_left = phase_data[phase].time
 	puzzle_results = {
-		"matching": false,
-		"minesweeper": false,
-		"ordering": false,
+		"matching": { "result": false, "complete": false },
+		"minesweeper": { "result": false, "complete": false },
+		"ordering": { "result": false, "complete": false },
 	}
 	code_digits = [
 		rng.randi_range(1, 9),

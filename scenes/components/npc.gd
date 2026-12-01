@@ -1,6 +1,7 @@
 extends Hotspot
 
-var dialogues: Dictionary = { }
+@export var dialogue_index: int = 0
+var dialogues: Array
 
 
 func _ready() -> void:
@@ -9,7 +10,8 @@ func _ready() -> void:
 
 
 func _load_data() -> void:
-	dialogues = HotspotData.get_value(id, "dialogues", { })
+	super()
+	dialogues = HotspotData.get_value(id, "dialogues", [])
 
 
 func _on_mouse_entered() -> void:
@@ -24,4 +26,4 @@ func _use():
 	super()
 	if Dialogic.current_timeline != null:
 		return
-	Dialogic.start(dialogues[SceneManager.curr_scene])
+	Dialogic.start(dialogues[dialogue_index])

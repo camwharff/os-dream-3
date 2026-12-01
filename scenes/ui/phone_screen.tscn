@@ -10,6 +10,7 @@ colors = PackedColorArray(0.59607846, 0.36862746, 0.4627451, 1, 0.59607846, 0.36
 gradient = SubResource("Gradient_piby1")
 
 [node name="PhoneScreen" type="CanvasLayer" unique_id=397259305]
+layer = 20
 script = ExtResource("1_m83bn")
 
 [node name="Dimming" type="ColorRect" parent="." unique_id=440829337]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7ea7r8kluagt"]
+
+[ext_resource type="Script" uid="uid://dwc2vpqq4bpcx" path="res://autoload/dimmer.gd" id="1_hlxxg"]
+
+[node name="Dimmer" type="CanvasLayer" unique_id=625793918]
+script = ExtResource("1_hlxxg")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=966092058]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.39215687)

@@ -3,13 +3,14 @@ extends CanvasLayer
 const SETTINGS_MENU: PackedScene = preload("res://scenes/ui/settings_menu.tscn")
 const TITLE: String = "title"
 
-@onready var panel: Panel = $Panel
+@onready var options = $Options
+
 var settings_menu: Control = null
 
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	panel.hide()
+	options.hide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -20,7 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if settings_menu:
 		settings_menu.queue_free()
-	elif panel.visible:
+	elif options.visible:
 		_close()
 	else:
 		_open()
@@ -28,12 +29,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _open():
-	panel.show()
+	Dimmer.dim_screen(true)
+	options.show()
 	get_tree().paused = true
 
 
 func _close():
-	panel.hide()
+	Dimmer.dim_screen(false)
+	options.hide()
 	get_tree().paused = false
 
 

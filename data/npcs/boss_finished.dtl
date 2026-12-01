@@ -1,0 +1,5 @@
+join boss center
+if GameState.puzzle_results["minesweeper"].result == true:
+	boss: Great work! You're still being fired
+else:
+	boss: Womp womp, you lost your job

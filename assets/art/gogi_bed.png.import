@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlsdaewo6imck"
-path="res://.godot/imported/gogi_bed.png-29adc88a6a2135b7b1eeb0c7839f07d2.ctex"
+path="res://.godot/imported/gogi_bed.png-fb8329a2c9e427511d5aaa008a0e8f3e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/portraits/gogi_bed.png"
-dest_files=["res://.godot/imported/gogi_bed.png-29adc88a6a2135b7b1eeb0c7839f07d2.ctex"]
+source_file="res://assets/art/gogi_bed.png"
+dest_files=["res://.godot/imported/gogi_bed.png-fb8329a2c9e427511d5aaa008a0e8f3e.ctex"]
 
 [params]
 

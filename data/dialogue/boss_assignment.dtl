@@ -1,0 +1,6 @@
+join boss left
+boss: I have an assignment for you
+- Accept
+	[signal arg="minesweeper"]
+- Not Yet
+[end_timeline]

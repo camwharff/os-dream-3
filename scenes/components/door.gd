@@ -9,6 +9,7 @@ func _ready() -> void:
 
 
 func _load_data() -> void:
+	super()
 	target = HotspotData.get_value(id, "target", "secret")
 
 
@@ -22,5 +23,4 @@ func _on_mouse_exited() -> void:
 
 func _use():
 	super()
-	print(target)
 	SceneManager.go_to(target)

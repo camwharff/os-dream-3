@@ -30,13 +30,19 @@ Dialogic="*uid://ds2q0uclmolvu"
 Debug="*uid://byjsaenxujwmh"
 HotspotData="*uid://cqtxo2jpocds5"
 AudioManager="*uid://8k54s1ecvwcn"
+PuzzleManager="*uid://xij8ik30ewtk"
+Dimmer="*uid://7ea7r8kluagt"
 
 [dialogic]
 
 directories/dch_directory={
+"boss": "res://data/npcs/boss.dch",
 "gogi": "res://data/npcs/gogi.dch"
 }
 directories/dtl_directory={
+"boss_assignment": "res://data/dialogue/boss_assignment.dtl",
+"boss_finished": "res://data/npcs/boss_finished.dtl",
+"boss_post": "res://data/npcs/boss_post.dtl",
 "gogi_title": "res://data/dialogue/gogi_title.dtl",
 "secret": "res://data/dialogue/secret.dtl"
 }

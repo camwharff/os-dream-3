@@ -7,23 +7,13 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_qwcqe")
 
-[node name="Panel" type="Panel" parent="." unique_id=390524218]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1215133824]
 layout_mode = 0
 offset_left = 344.0
 offset_top = 208.0
 offset_right = 1541.0
 offset_bottom = 857.0
-color = Color(0.21568628, 0, 0.31764707, 0.4745098)
+color = Color(0.21568628, 0.105882354, 0.24705882, 1)
 
 [node name="Label" type="Label" parent="." unique_id=573949688]
 layout_mode = 0
