@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cv2ebfwcvtwgg"]
+
+[ext_resource type="Script" uid="uid://rhefm85h2mfy" path="res://scenes/puzzles/minesweeper.gd" id="1_ju7kv"]
+
+[node name="Minesweeper" type="CanvasLayer" unique_id=1292038561]
+layer = 10
+script = ExtResource("1_ju7kv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=806779108]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.63, 0.63, 0.63, 1)
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=153828178]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -21.0
+offset_right = 3.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FormulaBar" type="HBoxContainer" parent="VBox" unique_id=845525921]
+layout_mode = 2
+
+[node name="CellName" type="Label" parent="VBox/FormulaBar" unique_id=1374965363]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Formula" type="Label" parent="VBox/FormulaBar" unique_id=1152504344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Sheet" type="GridContainer" parent="VBox" unique_id=1297490584]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="StatusBar" type="HBoxContainer" parent="VBox" unique_id=825812050]
+layout_mode = 2
+
+[node name="StrikesLabel" type="Label" parent="VBox/StatusBar" unique_id=1971982324]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="TimerLabel" type="Label" parent="VBox/StatusBar" unique_id=809086629]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="PuzzleTimer" type="Timer" parent="." unique_id=594513379]
+one_shot = true
+
+[connection signal="timeout" from="PuzzleTimer" to="." method="_on_time_up"]
