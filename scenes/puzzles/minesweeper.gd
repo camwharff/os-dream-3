@@ -2,15 +2,15 @@ extends Puzzle
 
 const PUZZLE_ID := "minesweeper"
 
-@export var cols := 12
-@export var rows := 10
-@export var mine_count := 24
-@export var max_strikes := 3
-@export var time_limit := 120.0
-@export var cell_size := Vector2(120, 40)
-@export var row_header_width := 100.0
-@export var font_size := 24
-@export var result_delay := 1.5
+var cols := 12
+var rows := 10
+var mine_count := 24
+var max_strikes := 3
+var time_limit := 120.0
+var cell_size := Vector2(120, 40)
+var row_header_width := 100.0
+var font_size := 24
+var result_delay := 1.5
 
 var COLOR_GRID := Color("d4d4d4")
 var COLOR_HIDDEN := Color("ffffff")
