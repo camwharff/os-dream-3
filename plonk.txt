@@ -1,0 +1,12 @@
+this file will hold my running todo list for now :)
+
+general to do:
+	1. ordering puzzle
+	2. matching puzzle
+	3. phase 3 room variants
+
+to do once i have art:
+	1. add time to phone screen
+	2. add animations to elevator:
+		a. falling animation - shaking screen and whirling floor number
+		b. slow floor number to reveal

@@ -30,6 +30,10 @@ var phase_data: Dictionary[int, Dictionary] = {
 }
 
 
+func _ready():
+	game_seed = randi()
+
+
 func new_run(custom_seed: int = 0):
 	phase = 0
 	if custom_seed == 0:
