@@ -4,27 +4,169 @@ signal matching_started
 signal minesweeper_started
 signal ordering_started
 
+var result_delay: float = 1.5
+
+var num_wires: int = 8
+var chosen: int = 6
+var ordered: int = 4
+var strikes: int = 1
+
+var num_colors: int = 6
+var num_size: int = 3
+var num_social: int = 2
+
 const MATCHING := preload("res://scenes/puzzles/matching.tscn")
 const MINESWEEPER := preload("res://scenes/puzzles/minesweeper.tscn")
 const ORDERING := preload("res://scenes/puzzles/ordering.tscn")
 
+const CYBORGS: Array[String] = [
+	"gogi",
+	"pepper",
+	"ruki",
+	"bruce",
+	"waffles",
+	"gladys",
+]
+
+var asks: Dictionary = { }
+var traits: Dictionary = { }
+var compatability: Dictionary = { }
+var pairs: Array = []
+var match_selections: Dictionary = { }
+
+var rng := RandomNumberGenerator.new()
+var wires: Array[int] = []
+var cut_wires: Array[int] = []
+var wire_order: Array[int] = []
+
 
 func _ready() -> void:
 	Dialogic.signal_event.connect(_start_puzzle)
+	_ordering_setup()
+	_matching_setup()
 
 
 func _start_puzzle(puzzle_id: String):
 	var puzzle
 	match puzzle_id:
 		"matching":
-			puzzle = MATCHING.instantiate()
+			MATCHING.instantiate()
 			matching_started.emit()
+			print(asks)
+			print(traits)
 		"minesweeper":
 			puzzle = MINESWEEPER.instantiate()
 			minesweeper_started.emit()
 		"ordering":
-			puzzle = ORDERING.instantiate()
 			ordering_started.emit()
+			ORDERING.instantiate()
+			print(wire_order)
 		_:
 			return
 	get_tree().current_scene.add_child(puzzle)
+
+
+#region Ordering setup functions
+
+func _ordering_setup():
+	rng.seed = hash(str(GameState.game_seed) + "ordering")
+	_set_wire_list()
+	_set_cut_order()
+
+
+func _set_wire_list():
+	var wire_set := range(num_wires)
+	for i in range(num_wires, num_wires - chosen, -1):
+		wires.append(wire_set[rng.seed % i])
+		wire_set.remove_at(rng.seed % i)
+
+
+func _set_cut_order():
+	var order_set := range(chosen)
+	for i in range(chosen, chosen - ordered, -1):
+		wire_order.append(wires[order_set[rng.seed % i]])
+		order_set.remove_at(rng.seed % i)
+	if wire_order[0] == wires[0]:
+		wire_order.push_front(wire_order.pop_back())
+
+#endregion
+
+
+#region
+
+func _matching_setup():
+	rng.seed = hash(str(GameState.game_seed) + "matching")
+	_make_pairs()
+	_assign_traits()
+	_assign_compatability()
+
+
+func _make_pairs():
+	var cyborgs = CYBORGS.duplicate()
+	var order = []
+	for i in range(6, 0, -1):
+		order.append(cyborgs[rng.seed % i])
+		cyborgs.remove_at(rng.seed % i)
+	pairs.append([order[0], order[1]])
+	pairs.append([order[2], order[3]])
+	pairs.append([order[4], order[5]])
+
+
+func _assign_traits():
+	for cyborg in CYBORGS:
+		rng.seed = hash(str(GameState.game_seed) + cyborg)
+		asks[cyborg] = {
+			"color": rng.seed % num_colors,
+			"size": rng.seed % num_size,
+			"social": rng.seed % num_social,
+		}
+	for pair in pairs:
+		traits[pair[0]] = asks[pair[1]]
+		traits[pair[1]] = asks[pair[0]]
+	for cyborg in CYBORGS:
+		_randomize_trait(cyborg)
+
+
+func _randomize_trait(cyborg: String):
+	rng.seed = hash(str(GameState.game_seed) + cyborg + "matching")
+	match rng.seed % 3:
+		0:
+			rng.seed = hash(
+				str(GameState.game_seed) + cyborg + "matching" + "color"
+			)
+			traits[cyborg].color = rng.seed % num_colors
+		1:
+			rng.seed = hash(
+				str(GameState.game_seed) + cyborg + "matching" + "size"
+			)
+			traits[cyborg].size = rng.seed % num_size
+		2:
+			rng.seed = hash(
+				str(GameState.game_seed) + cyborg + "matching" + "social"
+			)
+			traits[cyborg].social = rng.seed % num_social
+
+
+func _assign_compatability():
+	for i in range(6):
+		var cyborg: String = CYBORGS[i]
+		var compatible: Array = []
+		for j in range(6):
+			if i == j:
+				continue
+			var partner: String = CYBORGS[j]
+			var matching: int = 0
+
+			if asks[cyborg].color == traits[partner].color:
+				matching += 1
+			if asks[cyborg].size == traits[partner].size:
+				matching += 1
+			if asks[cyborg].social == traits[partner].social:
+				matching += 1
+
+			if matching >= 2:
+				compatible.append(partner)
+		compatability[cyborg] = compatible
+
+
+#region Matching setup functions

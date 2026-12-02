@@ -2,12 +2,6 @@ extends Puzzle
 
 const PUZZLE_ID := "ordering"
 
-var num_wires: int = 8
-var chosen: int = 6
-var ordered: int = 4
-var strikes: int = 1
-var result_delay: float = 1.5
-
 var WIRE_COLORS: Array[Color] = [
 	Color("1f4e9c"),
 	Color("2e7d32"),
@@ -20,53 +14,34 @@ var WIRE_COLORS: Array[Color] = [
 ]
 
 @onready var wire_box: HBoxContainer = $Panel/HBox
+@onready var result_delay: float = PuzzleManager.result_delay
+@onready var wires = PuzzleManager.wires
+@onready var order = PuzzleManager.wire_order
+@onready var strikes = PuzzleManager.strikes
 
-var rng := RandomNumberGenerator.new()
-var wires: Array[int] = []
-var order: Array[int] = []
 var finished: bool = false
 var hovered: bool = false
 
 
 func _ready() -> void:
-	# seeded from run - same run always gives same wire configuration
-	rng.seed = hash(str(GameState.game_seed) + PUZZLE_ID)
-
 	_build_wirebox()
-	print(order)
-	PuzzleManager.wire_order = order
 
 
 #region Build functions
 
 func _build_wirebox():
-	#_set_wire_list()
-	#_set_cut_order()
-	for wire in PuzzleManager.wires:
+	for wire in wires:
 		var new_wire := ColorRect.new()
 		new_wire.custom_minimum_size = Vector2(20, 300)
 		new_wire.color = WIRE_COLORS[wire]
-		new_wire.gui_input.connect(_on_cut.bind(wire))
-		new_wire.mouse_entered.connect(_on_wire_hover.bind(wire))
-		new_wire.mouse_exited.connect(_on_wire_hover.bind(wire))
+		if PuzzleManager.cut_wires.has(wire):
+			new_wire.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			new_wire.self_modulate = Color(0.3, 0.3, 0.3, 1)
+		else:
+			new_wire.gui_input.connect(_on_cut.bind(wire))
+			new_wire.mouse_entered.connect(_on_wire_hover.bind(wire))
+			new_wire.mouse_exited.connect(_on_wire_hover.bind(wire))
 		wire_box.add_child(new_wire)
-
-
-func _set_wire_list():
-	var wire_set := range(num_wires)
-	for i in range(num_wires, num_wires - chosen, -1):
-		wires.append(wire_set[rng.seed % i])
-		wire_set.remove_at(rng.seed % i)
-
-
-func _set_cut_order():
-	var order_set := range(chosen)
-	for i in range(chosen, chosen - ordered, -1):
-		order.append(wires[order_set[rng.seed % i]])
-		order_set.remove_at(rng.seed % i)
-	if order[0] == wires[0]:
-		order.push_front(order.pop_back())
-	print(order)
 
 #endregion
 
@@ -99,20 +74,24 @@ func _on_cut(event: InputEvent, wire_id: int):
 		wire.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hovered = false
 		wire.self_modulate = Color(0.3, 0.3, 0.3, 1)
+		PuzzleManager.cut_wires.append(wire_id)
 
 		if order[0] == wire_id:
 			AudioManager.play_sfx("res://assets/audio/success.mp3")
 			order.pop_front()
+			print(order)
 			if not order:
 				_finish(true)
 		elif order.has(wire_id):
 			AudioManager.play_sfx("res://assets/audio/error.mp3")
 			if strikes == 1:
 				order.pop_at(order.find(wire_id))
+				print(order)
 				if not order:
 					_finish(true)
 				else:
 					strikes -= 1
+					PuzzleManager.strikes -= 1
 			else:
 				_finish(false)
 
