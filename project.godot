@@ -44,6 +44,7 @@ directories/dtl_directory={
 "boss_finished": "res://data/npcs/boss_finished.dtl",
 "boss_post": "res://data/npcs/boss_post.dtl",
 "gogi_title": "res://data/dialogue/gogi_title.dtl",
+"ordering_finished": "res://data/dialogue/ordering_finished.dtl",
 "secret": "res://data/dialogue/secret.dtl"
 }
 layout/style_directory={}
