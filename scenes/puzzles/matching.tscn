@@ -2,5 +2,72 @@
 
 [ext_resource type="Script" uid="uid://dwyt5laj3kdtp" path="res://scenes/puzzles/matching.gd" id="1_y2bhe"]
 
-[node name="Matching" type="Node2D" unique_id=185211069]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4p0ob"]
+content_margin_left = 60.0
+content_margin_top = 60.0
+content_margin_right = 60.0
+content_margin_bottom = 60.0
+bg_color = Color(0, 0, 0, 0.5882353)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="Matching" type="CanvasLayer" unique_id=869973191]
 script = ExtResource("1_y2bhe")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=195426265]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -162.5
+offset_right = 120.0
+offset_bottom = 162.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_4p0ob")
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer" unique_id=2077540507]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="P1" type="HBoxContainer" parent="PanelContainer/VBox" unique_id=831033409]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="S1x1" type="OptionButton" parent="PanelContainer/VBox/P1" unique_id=1577838839]
+layout_mode = 2
+
+[node name="S1x2" type="OptionButton" parent="PanelContainer/VBox/P1" unique_id=1423272781]
+layout_mode = 2
+
+[node name="P2" type="HBoxContainer" parent="PanelContainer/VBox" unique_id=2084472777]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="S2x1" type="OptionButton" parent="PanelContainer/VBox/P2" unique_id=141632210]
+layout_mode = 2
+
+[node name="S2x2" type="OptionButton" parent="PanelContainer/VBox/P2" unique_id=859037034]
+layout_mode = 2
+
+[node name="P3" type="HBoxContainer" parent="PanelContainer/VBox" unique_id=921575870]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="S3x1" type="OptionButton" parent="PanelContainer/VBox/P3" unique_id=1488531457]
+layout_mode = 2
+
+[node name="S3x2" type="OptionButton" parent="PanelContainer/VBox/P3" unique_id=1419814311]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="PanelContainer/VBox" unique_id=399931195]
+layout_mode = 2
+text = "Submit"
+
+[connection signal="pressed" from="PanelContainer/VBox/Button" to="." method="_submit_matches"]

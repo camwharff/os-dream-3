@@ -8,7 +8,7 @@ var ordered: int = 4
 var strikes: int = 1
 var result_delay: float = 1.5
 
-var NUMBER_COLORS: Array[Color] = [
+var WIRE_COLORS: Array[Color] = [
 	Color("1f4e9c"),
 	Color("2e7d32"),
 	Color("c62828"),
@@ -33,18 +33,19 @@ func _ready() -> void:
 	rng.seed = hash(str(GameState.game_seed) + PUZZLE_ID)
 
 	_build_wirebox()
+	print(order)
+	PuzzleManager.wire_order = order
 
 
 #region Build functions
 
 func _build_wirebox():
-	_set_wire_list()
-	_set_cut_order()
-
-	for wire in wires:
+	#_set_wire_list()
+	#_set_cut_order()
+	for wire in PuzzleManager.wires:
 		var new_wire := ColorRect.new()
 		new_wire.custom_minimum_size = Vector2(20, 300)
-		new_wire.color = NUMBER_COLORS[wire]
+		new_wire.color = WIRE_COLORS[wire]
 		new_wire.gui_input.connect(_on_cut.bind(wire))
 		new_wire.mouse_entered.connect(_on_wire_hover.bind(wire))
 		new_wire.mouse_exited.connect(_on_wire_hover.bind(wire))
