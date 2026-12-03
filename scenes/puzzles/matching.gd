@@ -31,7 +31,7 @@ func _setup_options():
 		button.add_theme_constant_override("icon_max_width", 128)
 		for j in range(len(cyborg_list)):
 			var portrait := load(
-				"res://assets/art/portraits/%s_square.jpg" % cyborg_list[j]
+				"res://assets/art/portraits/bachelors/%s.png" % cyborg_list[j]
 			)
 			button.add_icon_item(portrait, cyborg_list[j], j)
 		button.select(cyborg_list.find(match_selections[i]))
@@ -51,6 +51,7 @@ func _finish(passed: bool):
 	_conclude(PUZZLE_ID, passed)
 	PuzzleManager.matching_complete.emit()
 	Dialogic.start("matching_finished")
+	Dimmer.dim_screen(false)
 	queue_free()
 
 
@@ -68,5 +69,38 @@ func _submit_matches():
 			_finish(false)
 			return
 	_finish(true)
+
+#endregion
+
+
+#region Signal functions
+
+func _on_exit_pressed() -> void:
+	Dimmer.dim_screen(false)
+	queue_free()
+
+
+func _on_s_1x_1_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[0] = s1x1.get_item_text(index)
+
+
+func _on_s_1x_2_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[1] = s1x2.get_item_text(index)
+
+
+func _on_s_2x_1_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[2] = s2x1.get_item_text(index)
+
+
+func _on_s_2x_2_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[3] = s2x2.get_item_text(index)
+
+
+func _on_s_3x_1_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[4] = s3x1.get_item_text(index)
+
+
+func _on_s_3x_2_item_selected(index: int) -> void:
+	PuzzleManager.match_selections[5] = s3x2.get_item_text(index)
 
 #endregion

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bphkscmgyqgyx"
-path="res://.godot/imported/gogi_square.jpg-7467e2dda71ede483e1352f195e81556.ctex"
+uid="uid://cwabim1y07ara"
+path="res://.godot/imported/third.png-23835e49caebac5e85592b8be9ec82a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/portraits/gogi_square.jpg"
-dest_files=["res://.godot/imported/gogi_square.jpg-7467e2dda71ede483e1352f195e81556.ctex"]
+source_file="res://assets/art/portraits/bachelors/third.png"
+dest_files=["res://.godot/imported/third.png-23835e49caebac5e85592b8be9ec82a5.ctex"]
 
 [params]
 

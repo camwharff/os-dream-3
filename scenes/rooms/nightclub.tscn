@@ -7,6 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="4_r0rfc"]
 [ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="5_fyrs8"]
 [ext_resource type="Texture2D" uid="uid://ydkp8a1s51ix" path="res://assets/art/portraits/bartender.png" id="6_ng653"]
+[ext_resource type="PackedScene" uid="uid://bmoytagfpnuxn" path="res://scenes/components/ordering_clue.tscn" id="8_ng653"]
+[ext_resource type="PackedScene" uid="uid://8074najf7r33" path="res://scenes/components/matching_clue.tscn" id="9_uig45"]
+[ext_resource type="Texture2D" uid="uid://ojil4r6upnaf" path="res://assets/art/portraits/bachelors/first.png" id="10_f42tq"]
+[ext_resource type="Texture2D" uid="uid://8g0trf4s623a" path="res://assets/art/portraits/bachelors/second.png" id="11_h6b7m"]
+[ext_resource type="Texture2D" uid="uid://cwabim1y07ara" path="res://assets/art/portraits/bachelors/third.png" id="12_p4x3d"]
+[ext_resource type="Texture2D" uid="uid://8baowt8eap8f" path="res://assets/art/portraits/bachelors/fourth.png" id="13_x14yw"]
+[ext_resource type="Texture2D" uid="uid://bb1fp2j2vwult" path="res://assets/art/portraits/bachelors/fifth.png" id="14_vgugn"]
+[ext_resource type="Texture2D" uid="uid://ctclmoxir6qbh" path="res://assets/art/portraits/bachelors/sixth.png" id="15_mmbgd"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5019608, 0.6156863, 0.5019608, 1, 0.5019608, 0.6156863, 0.5019608, 1)
@@ -57,7 +65,7 @@ texture = SubResource("PlaceholderTexture2D_6trje")
 
 [node name="Bartender" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="2" unique_id=868817815 instance=ExtResource("5_fyrs8")]
 dialogue_index = 0
-id = "boss"
+id = "bartender"
 
 [node name="Sprite2D" parent="Hotspots/Bartender" index="0" unique_id=1745951180]
 position = Vector2(1433.9999, 505.99997)
@@ -76,6 +84,90 @@ offset_bottom = 17.0
 theme_override_font_sizes/font_size = 64
 text = "Nightclub"
 
+[node name="OrderingClue" parent="." index="4" unique_id=1155784502 instance=ExtResource("8_ng653")]
+position = Vector2(518, 132)
+room_num = 2
+
+[node name="First" parent="." index="5" unique_id=1493815145 instance=ExtResource("9_uig45")]
+position = Vector2(903, 539)
+clue_name = "first"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="First" index="0" unique_id=1043747435]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("10_f42tq")
+
+[node name="CollisionPolygon2D" parent="First" index="1" unique_id=1382400194]
+polygon = PackedVector2Array(-125, -125, -115, 120, 123, 123, 121, -116)
+
+[node name="Second" parent="." index="6" unique_id=879438437 instance=ExtResource("9_uig45")]
+position = Vector2(948, 879)
+clue_name = "second"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Second" index="0" unique_id=1043747435]
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("11_h6b7m")
+
+[node name="CollisionPolygon2D" parent="Second" index="1" unique_id=1382400194]
+polygon = PackedVector2Array(-128, 123, 124, 129, 122, -123, -131, -126)
+
+[node name="Third" parent="." index="7" unique_id=857809113 instance=ExtResource("9_uig45")]
+position = Vector2(563, 363)
+clue_name = "third"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Third" index="0" unique_id=1043747435]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("12_p4x3d")
+
+[node name="CollisionPolygon2D" parent="Third" index="1" unique_id=1382400194]
+polygon = PackedVector2Array(-134, 120, 128, 127, 126, -124, -126, -122)
+
+[node name="Fourth" parent="." index="8" unique_id=1667349868 instance=ExtResource("9_uig45")]
+position = Vector2(563, 909)
+clue_name = "fourth"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Fourth" index="0" unique_id=1043747435]
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("13_x14yw")
+
+[node name="CollisionPolygon2D" parent="Fourth" index="1" unique_id=1382400194]
+polygon = PackedVector2Array(-133, -130, -122, 127, 122, 127, 124, -125)
+
+[node name="Fifth" parent="." index="9" unique_id=1902928980 instance=ExtResource("9_uig45")]
+position = Vector2(212, 911)
+clue_name = "fifth"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Fifth" index="0" unique_id=1043747435]
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("14_vgugn")
+
+[node name="CollisionPolygon2D" parent="Fifth" index="1" unique_id=1382400194]
+polygon = PackedVector2Array(-122, -123, -120, 127, 121, 125, 123, -123)
+
+[node name="Sixth" parent="." index="10" unique_id=861346422 instance=ExtResource("9_uig45")]
+position = Vector2(220, 268)
+clue_name = "sixth"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Sixth" index="0" unique_id=1043747435]
+position = Vector2(-5, -4)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("15_mmbgd")
+
+[node name="CollisionPolygon2D" parent="Sixth" index="1" unique_id=1382400194]
+position = Vector2(-122, -84)
+polygon = PackedVector2Array(-15, -46, -2, 198, 240, 198, 242, -43)
+
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Courtyard"]
 [editable path="Hotspots/Bartender"]
+[editable path="First"]
+[editable path="Second"]
+[editable path="Third"]
+[editable path="Fourth"]
+[editable path="Fifth"]
+[editable path="Sixth"]

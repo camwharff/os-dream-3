@@ -1,0 +1,6 @@
+join cat center
+cat: Hey, fix that wire panel before the ship goes down!
+- Accept
+	[signal arg="ordering"]
+- Not Yet
+[end_timeline]

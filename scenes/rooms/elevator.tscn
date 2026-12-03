@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_83lgo"]
 [ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="5_83lgo"]
 [ext_resource type="Texture2D" uid="uid://cqnkf3qp3kyyg" path="res://assets/art/elevator_doors.png" id="6_f3vuq"]
+[ext_resource type="PackedScene" uid="uid://bmoytagfpnuxn" path="res://scenes/components/ordering_clue.tscn" id="7_d7duy"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5, 0.5, 0.5, 1, 0.5, 0.5, 0.5, 1)
@@ -140,6 +141,10 @@ offset_right = 40.0
 offset_bottom = 17.0
 theme_override_font_sizes/font_size = 64
 text = "Elevator"
+
+[node name="OrderingClue" parent="." index="5" unique_id=1155784502 instance=ExtResource("7_d7duy")]
+position = Vector2(451, 221)
+room_num = 3
 
 [connection signal="clicked" from="Hotspots/Phone" to="." method="_on_phone_clicked"]
 

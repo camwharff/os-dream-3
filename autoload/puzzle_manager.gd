@@ -3,11 +3,15 @@ extends Node
 signal matching_started
 signal minesweeper_started
 signal ordering_started
+
+@warning_ignore("unused_signal")
 signal matching_complete
+@warning_ignore("unused_signal")
 signal minesweeper_complete
+@warning_ignore("unused_signal")
 signal ordering_complete
 
-var result_delay: float = 1.5
+var result_delay: float = .5
 
 var num_wires: int = 8
 var chosen: int = 6
@@ -23,13 +27,26 @@ const MINESWEEPER := preload("res://scenes/puzzles/minesweeper.tscn")
 const ORDERING := preload("res://scenes/puzzles/ordering.tscn")
 
 const CYBORGS: Array[String] = [
-	"gogi",
-	"pepper",
-	"ruki",
-	"bruce",
-	"waffles",
-	"gladys",
+	"first",
+	"second",
+	"third",
+	"fourth",
+	"fifth",
+	"sixth",
 ]
+
+var COLORS: Array[Color] = [
+	Color("c62828"),
+	Color("cf631b"),
+	Color("efe31fff"),
+	Color("2e7d32"),
+	Color("1f4e9c"),
+	Color("58227b"),
+	Color("c25784"),
+	Color("999999ff"),
+]
+
+var SIZES: Array[Vector2] = [Vector2(.5, .5), Vector2(.75, .75), Vector2(1, 1)]
 
 var asks: Dictionary = { }
 var traits: Dictionary = { }
@@ -41,12 +58,19 @@ var rng := RandomNumberGenerator.new()
 var wires: Array[int] = []
 var cut_wires: Array[int] = []
 var wire_order: Array[int] = []
+var order: Array[int] = []
+
+const PATH := "res://data/configs/bachelor_dialogue.cfg"
+var _config := ConfigFile.new()
 
 
 func _ready() -> void:
 	Dialogic.signal_event.connect(_start_puzzle)
 	_ordering_setup()
 	_matching_setup()
+	var err := _config.load(PATH)
+	if err != OK:
+		push_error("error loading %s (error %d)" % [PATH, err])
 
 
 func _start_puzzle(puzzle_id: String):
@@ -54,16 +78,22 @@ func _start_puzzle(puzzle_id: String):
 	match puzzle_id:
 		"matching":
 			puzzle = MATCHING.instantiate()
+			Dimmer.dim_screen(true)
 			matching_started.emit()
 		"minesweeper":
 			puzzle = MINESWEEPER.instantiate()
 			minesweeper_started.emit()
 		"ordering":
 			ordering_started.emit()
+			Dimmer.dim_screen(true)
 			puzzle = ORDERING.instantiate()
 		_:
 			return
 	get_tree().current_scene.add_child(puzzle)
+
+
+func get_match_clue(id: String):
+	return _config.get_value(id, "val", "i want plonk")
 
 
 #region Ordering setup functions
@@ -72,6 +102,7 @@ func _ordering_setup():
 	rng.seed = hash(str(GameState.game_seed) + "ordering")
 	_set_wire_list()
 	_set_cut_order()
+	order = wire_order.duplicate()
 
 
 func _set_wire_list():
@@ -112,13 +143,13 @@ func _matching_setup():
 
 func _make_pairs():
 	var cyborgs = CYBORGS.duplicate()
-	var order = []
+	var temp_order = []
 	for i in range(6, 0, -1):
-		order.append(cyborgs[rng.seed % i])
+		temp_order.append(cyborgs[rng.seed % i])
 		cyborgs.remove_at(rng.seed % i)
-	pairs.append([order[0], order[1]])
-	pairs.append([order[2], order[3]])
-	pairs.append([order[4], order[5]])
+	pairs.append([temp_order[0], temp_order[1]])
+	pairs.append([temp_order[2], temp_order[3]])
+	pairs.append([temp_order[4], temp_order[5]])
 
 
 func _assign_traits():

@@ -2,22 +2,13 @@ extends Puzzle
 
 const PUZZLE_ID := "ordering"
 
-var WIRE_COLORS: Array[Color] = [
-	Color("1f4e9c"),
-	Color("2e7d32"),
-	Color("c62828"),
-	Color("58227b"),
-	Color("efe31fff"),
-	Color("cf631b"),
-	Color("c25784"),
-	Color("999999ff"),
-]
-
-@onready var wire_box: HBoxContainer = $Panel/HBox
+@onready var wire_box: HBoxContainer = $Panel/VBox/HBox
+@onready var exit_button: Button = $Panel/VBox/Exit
 @onready var result_delay: float = PuzzleManager.result_delay
 @onready var wires = PuzzleManager.wires
 @onready var order = PuzzleManager.wire_order
 @onready var strikes = PuzzleManager.strikes
+@onready var colors = PuzzleManager.COLORS
 
 var finished: bool = false
 var hovered: bool = false
@@ -33,7 +24,7 @@ func _build_wirebox():
 	for wire in wires:
 		var new_wire := ColorRect.new()
 		new_wire.custom_minimum_size = Vector2(20, 300)
-		new_wire.color = WIRE_COLORS[wire]
+		new_wire.color = colors[wire]
 		if PuzzleManager.cut_wires.has(wire):
 			new_wire.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			new_wire.self_modulate = Color(0.3, 0.3, 0.3, 1)
@@ -53,6 +44,7 @@ func _finish(passed: bool):
 	wire_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for wire in wire_box.get_children():
 		wire.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	exit_button.disabled = true
 	if passed:
 		print("you passed")
 	else:
@@ -61,6 +53,7 @@ func _finish(passed: bool):
 	_conclude(PUZZLE_ID, passed)
 	PuzzleManager.ordering_complete.emit()
 	Dialogic.start("ordering_finished")
+	Dimmer.dim_screen(false)
 	queue_free()
 
 
@@ -103,5 +96,14 @@ func _on_wire_hover(wire_id: int):
 	else:
 		wire.self_modulate = Color(2.0, 2.0, 2.0, 1.0)
 		hovered = true
+
+#endregion
+
+
+#region signal functions
+
+func _on_exit_pressed() -> void:
+	Dimmer.dim_screen(false)
+	queue_free()
 
 #endregion

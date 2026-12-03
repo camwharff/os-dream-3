@@ -1,0 +1,6 @@
+join cat center
+cat: Continue with fixing the panel?
+- Accept
+	[signal arg="ordering"]
+- Not Yet
+[end_timeline]

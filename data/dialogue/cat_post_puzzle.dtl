@@ -1,0 +1,4 @@
+if GameState.puzzle_results["ordering"].result == true:
+	cat: Nice job with that.
+else:
+	cat: I hate you bozo \:(

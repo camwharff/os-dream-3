@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cshb1qy0jio6w"
-path="res://.godot/imported/ruki_square.jpg-eaeeb0011db81f5af9d6877e4599e880.ctex"
+uid="uid://d2r406frlxw71"
+path="res://.godot/imported/smiley.png-ba7ebd70cdc6455c14bf705029baba71.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/portraits/ruki_square.jpg"
-dest_files=["res://.godot/imported/ruki_square.jpg-eaeeb0011db81f5af9d6877e4599e880.ctex"]
+source_file="res://assets/art/portraits/smiley.png"
+dest_files=["res://.godot/imported/smiley.png-ba7ebd70cdc6455c14bf705029baba71.ctex"]
 
 [params]
 

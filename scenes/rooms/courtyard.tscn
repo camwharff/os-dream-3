@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="2_wjtmr"]
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_8rm27"]
 [ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="4_8rm27"]
+[ext_resource type="PackedScene" uid="uid://bmoytagfpnuxn" path="res://scenes/components/ordering_clue.tscn" id="5_wlyj1"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5019608, 0.5019608, 0.7137255, 1, 0.5019608, 0.5019608, 0.7137255, 1)
@@ -87,6 +88,9 @@ offset_right = 40.0
 offset_bottom = 17.0
 theme_override_font_sizes/font_size = 64
 text = "Courtyard"
+
+[node name="OrderingClue" parent="." index="4" unique_id=1155784502 instance=ExtResource("5_wlyj1")]
+position = Vector2(1230, 149)
 
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Space"]

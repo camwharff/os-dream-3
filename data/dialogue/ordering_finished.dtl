@@ -1,4 +1,4 @@
 if GameState.puzzle_results["ordering"].result == true:
-	gogi: Yay, no rocket blow up!
+	cat: Yay, no rocket blow up!
 else:
-	gogi: Boo, rocket blow up \:(
+	cat: Boo, rocket blow up \:(

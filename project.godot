@@ -38,15 +38,25 @@ Dimmer="*uid://7ea7r8kluagt"
 directories/dch_directory={
 "bartender": "res://data/npcs/bartender.dch",
 "boss": "res://data/npcs/boss.dch",
-"gogi": "res://data/npcs/gogi.dch"
+"cat": "res://data/npcs/cat.dch",
+"fifth_bachelor": "res://data/npcs/fifth_bachelor.dch",
+"first_bachelor": "res://data/npcs/first_bachelor.dch",
+"fourth_bachelor": "res://data/npcs/fourth_bachelor.dch",
+"gogi": "res://data/npcs/gogi.dch",
+"second_bachelor": "res://data/npcs/second_bachelor.dch",
+"sixth_bachelor": "res://data/npcs/sixth_bachelor.dch",
+"third_bachelor": "res://data/npcs/third_bachelor.dch"
 }
 directories/dtl_directory={
 "bartender_mid_puzzle": "res://data/dialogue/bartender_mid_puzzle.dtl",
 "bartender_post_puzzle": "res://data/dialogue/bartender_post_puzzle.dtl",
 "bartender_start": "res://data/dialogue/bartender_start.dtl",
 "boss_assignment": "res://data/dialogue/boss_assignment.dtl",
-"boss_finished": "res://data/npcs/boss_finished.dtl",
-"boss_post": "res://data/npcs/boss_post.dtl",
+"boss_finished": "res://data/dialogue/boss_finished.dtl",
+"boss_post": "res://data/dialogue/boss_post.dtl",
+"cat_mid_puzzle": "res://data/dialogue/cat_mid_puzzle.dtl",
+"cat_post_puzzle": "res://data/dialogue/cat_post_puzzle.dtl",
+"cat_start": "res://data/dialogue/cat_start.dtl",
 "gogi_title": "res://data/dialogue/gogi_title.dtl",
 "matching_finished": "res://data/dialogue/matching_finished.dtl",
 "ordering_finished": "res://data/dialogue/ordering_finished.dtl",

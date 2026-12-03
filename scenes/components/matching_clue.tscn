@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://8074najf7r33"]
+
+[ext_resource type="Script" uid="uid://btyibmb54hy4q" path="res://scenes/components/matching_clue.gd" id="1_mhw48"]
+
+[node name="MatchingClue" type="Area2D" unique_id=1493815145]
+script = ExtResource("1_mhw48")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1043747435]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1382400194]
+polygon = PackedVector2Array(15, 17, 100, 166, 220, 13)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

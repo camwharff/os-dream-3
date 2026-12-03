@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://beyd8w4r404hx"
-path="res://.godot/imported/bruce_square.jpg-70d3bdeaa3c88d7cfa0875c0048daeda.ctex"
+uid="uid://8baowt8eap8f"
+path="res://.godot/imported/fourth.png-5dc9ad1207524d3b758ab45c6ddc3533.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/portraits/bruce_square.jpg"
-dest_files=["res://.godot/imported/bruce_square.jpg-70d3bdeaa3c88d7cfa0875c0048daeda.ctex"]
+source_file="res://assets/art/portraits/bachelors/fourth.png"
+dest_files=["res://.godot/imported/fourth.png-5dc9ad1207524d3b758ab45c6ddc3533.ctex"]
 
 [params]
 

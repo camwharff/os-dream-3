@@ -29,6 +29,8 @@ var phase_data: Dictionary[int, Dictionary] = {
 	2: { "entry": "meadow", "time": 4 },
 }
 
+var elevator_open: Array[bool] = [false, false, false]
+
 
 func _ready():
 	game_seed = randi()

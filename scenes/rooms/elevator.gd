@@ -14,13 +14,19 @@ func _ready() -> void:
 	if GameState.phase == 0:
 		active = courtyard_door
 	elif GameState.phase == 1:
+		remove_child($OrderingClue)
 		active = office_door
 	else:
 		active = meadow_door
 
+	if GameState.elevator_open[GameState.phase]:
+		active.show()
+		door.frame = 6
+
 
 func _open_door():
 	active.show()
+	GameState.elevator_open[GameState.phase] = true
 	door.play("open")
 
 

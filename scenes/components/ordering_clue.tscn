@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bmoytagfpnuxn"]
+
+[ext_resource type="Texture2D" uid="uid://comk7en35qst0" path="res://assets/art/star.png" id="1_mj707"]
+[ext_resource type="Script" uid="uid://b3euh0gnkg36k" path="res://scenes/components/ordering_clue.gd" id="1_x0hhp"]
+
+[node name="OrderingClue" type="Node2D" unique_id=1155784502]
+script = ExtResource("1_x0hhp")
+
+[node name="Star" type="Sprite2D" parent="." unique_id=594332983]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_mj707")

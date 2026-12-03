@@ -38,9 +38,18 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_6gnwk")
 
-[node name="HBox" type="HBoxContainer" parent="Panel" unique_id=1497632772]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1242623627]
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="Panel/VBox" unique_id=1734262717]
+layout_mode = 2
+text = "Exit"
+
+[node name="HBox" type="HBoxContainer" parent="Panel/VBox" unique_id=1497632772]
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 theme_override_constants/separation = 50
+
+[connection signal="pressed" from="Panel/VBox/Exit" to="." method="_on_exit_pressed"]

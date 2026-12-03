@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dxnt507fve7ln"]
 
 [ext_resource type="PackedScene" uid="uid://802wkth0154l" path="res://scenes/components/room_base.tscn" id="1_uduwd"]
+[ext_resource type="Script" uid="uid://qh4g6wste5ip" path="res://scenes/rooms/space.gd" id="2_33ocu"]
 [ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="2_q4n02"]
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_33ocu"]
 [ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="4_q4n02"]
+[ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="5_tymm0"]
+[ext_resource type="Texture2D" uid="uid://q2ke5cymx57h" path="res://assets/art/portraits/cat.png" id="6_6o7ff"]
+[ext_resource type="PackedScene" uid="uid://bmoytagfpnuxn" path="res://scenes/components/ordering_clue.tscn" id="8_6o7ff"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5, 0.45, 0.45, 1, 0.5, 0.45, 0.45, 1)
@@ -18,6 +22,7 @@ height = 1080
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6trje"]
 
 [node name="Space" unique_id=715117117 instance=ExtResource("1_uduwd")]
+script = ExtResource("2_33ocu")
 
 [node name="Background" parent="." index="0" unique_id=1059919827]
 position = Vector2(960, 540)
@@ -51,6 +56,18 @@ position = Vector2(1, -4.499981)
 scale = Vector2(105.5, 192.99997)
 texture = SubResource("PlaceholderTexture2D_6trje")
 
+[node name="Cat" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="2" unique_id=2062297992 instance=ExtResource("5_tymm0")]
+dialogue_index = 0
+id = "cat"
+
+[node name="Sprite2D" parent="Hotspots/Cat" index="0" unique_id=1745951180]
+position = Vector2(1433.9999, 505.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_6o7ff")
+
+[node name="CollisionPolygon2D" parent="Hotspots/Cat" index="1" unique_id=2055068483]
+polygon = PackedVector2Array(1219, 218, 1648, 224, 1651, 792, 1224, 792)
+
 [node name="SunClock" parent="." index="2" unique_id=2124473702 instance=ExtResource("4_q4n02")]
 position = Vector2(896, 221)
 
@@ -60,5 +77,10 @@ offset_bottom = 17.0
 theme_override_font_sizes/font_size = 64
 text = "Space"
 
+[node name="OrderingClue" parent="." index="4" unique_id=1155784502 instance=ExtResource("8_6o7ff")]
+position = Vector2(485, 145)
+room_num = 1
+
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Courtyard"]
+[editable path="Hotspots/Cat"]

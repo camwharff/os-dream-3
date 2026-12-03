@@ -14,6 +14,7 @@ corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
 [node name="Matching" type="CanvasLayer" unique_id=869973191]
+layer = 10
 script = ExtResource("1_y2bhe")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=195426265]
@@ -35,6 +36,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_4p0ob")
 [node name="VBox" type="VBoxContainer" parent="PanelContainer" unique_id=2077540507]
 layout_mode = 2
 theme_override_constants/separation = 40
+
+[node name="Exit" type="Button" parent="PanelContainer/VBox" unique_id=1151532741]
+layout_mode = 2
+text = "Exit"
 
 [node name="P1" type="HBoxContainer" parent="PanelContainer/VBox" unique_id=831033409]
 layout_mode = 2
@@ -66,8 +71,15 @@ layout_mode = 2
 [node name="S3x2" type="OptionButton" parent="PanelContainer/VBox/P3" unique_id=1419814311]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="PanelContainer/VBox" unique_id=399931195]
+[node name="Submit" type="Button" parent="PanelContainer/VBox" unique_id=399931195]
 layout_mode = 2
 text = "Submit"
 
-[connection signal="pressed" from="PanelContainer/VBox/Button" to="." method="_submit_matches"]
+[connection signal="pressed" from="PanelContainer/VBox/Exit" to="." method="_on_exit_pressed"]
+[connection signal="item_selected" from="PanelContainer/VBox/P1/S1x1" to="." method="_on_s_1x_1_item_selected"]
+[connection signal="item_selected" from="PanelContainer/VBox/P1/S1x2" to="." method="_on_s_1x_2_item_selected"]
+[connection signal="item_selected" from="PanelContainer/VBox/P2/S2x1" to="." method="_on_s_2x_1_item_selected"]
+[connection signal="item_selected" from="PanelContainer/VBox/P2/S2x2" to="." method="_on_s_2x_2_item_selected"]
+[connection signal="item_selected" from="PanelContainer/VBox/P3/S3x1" to="." method="_on_s_3x_1_item_selected"]
+[connection signal="item_selected" from="PanelContainer/VBox/P3/S3x2" to="." method="_on_s_3x_2_item_selected"]
+[connection signal="pressed" from="PanelContainer/VBox/Submit" to="." method="_submit_matches"]
