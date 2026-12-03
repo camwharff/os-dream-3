@@ -1,0 +1,4 @@
+if GameState.puzzle_results["matching"].result == true:
+	bartender: Nice job with that.
+else:
+	bartender: I hate you bozo.

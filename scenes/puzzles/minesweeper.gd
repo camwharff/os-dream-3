@@ -280,8 +280,9 @@ func _finish(passed: bool) -> void:
 	formula_label.text = "=BOSS_REVIEW()   →   " + verdict
 	await get_tree().create_timer(result_delay).timeout
 	_conclude(PUZZLE_ID, passed)
-	queue_free()
+	PuzzleManager.minesweeper_complete.emit()
 	Dialogic.start("boss_finished")
+	queue_free()
 
 #endregion
 

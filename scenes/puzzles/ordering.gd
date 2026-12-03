@@ -59,6 +59,7 @@ func _finish(passed: bool):
 		print("you failed")
 	await get_tree().create_timer(result_delay).timeout
 	_conclude(PUZZLE_ID, passed)
+	PuzzleManager.ordering_complete.emit()
 	Dialogic.start("ordering_finished")
 	queue_free()
 
@@ -79,14 +80,12 @@ func _on_cut(event: InputEvent, wire_id: int):
 		if order[0] == wire_id:
 			AudioManager.play_sfx("res://assets/audio/success.mp3")
 			order.pop_front()
-			print(order)
 			if not order:
 				_finish(true)
 		elif order.has(wire_id):
 			AudioManager.play_sfx("res://assets/audio/error.mp3")
 			if strikes == 1:
 				order.pop_at(order.find(wire_id))
-				print(order)
 				if not order:
 					_finish(true)
 				else:

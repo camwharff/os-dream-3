@@ -70,6 +70,12 @@ texture = SubResource("PlaceholderTexture2D_6trje")
 [node name="SunClock" parent="." index="2" unique_id=2124473702 instance=ExtResource("4_ly0v5")]
 position = Vector2(888, 307)
 
+[node name="Label" type="Label" parent="." index="3" unique_id=138304171]
+offset_right = 40.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 64
+text = "Office"
+
 [editable path="Hotspots/Boss"]
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Elevator"]

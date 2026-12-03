@@ -1,1 +1,4 @@
-bloop
+if GameState.puzzle_results["matching"].result == true:
+	bartender: Great work! Successful matchmaking.
+else:
+	bartender: Bad job >\:( now my bar is going out of business!

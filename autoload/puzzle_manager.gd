@@ -3,6 +3,9 @@ extends Node
 signal matching_started
 signal minesweeper_started
 signal ordering_started
+signal matching_complete
+signal minesweeper_complete
+signal ordering_complete
 
 var result_delay: float = 1.5
 
@@ -50,17 +53,14 @@ func _start_puzzle(puzzle_id: String):
 	var puzzle
 	match puzzle_id:
 		"matching":
-			MATCHING.instantiate()
+			puzzle = MATCHING.instantiate()
 			matching_started.emit()
-			print(asks)
-			print(traits)
 		"minesweeper":
 			puzzle = MINESWEEPER.instantiate()
 			minesweeper_started.emit()
 		"ordering":
 			ordering_started.emit()
-			ORDERING.instantiate()
-			print(wire_order)
+			puzzle = ORDERING.instantiate()
 		_:
 			return
 	get_tree().current_scene.add_child(puzzle)
@@ -92,13 +92,22 @@ func _set_cut_order():
 #endregion
 
 
-#region
+#region Matching setup functions
 
 func _matching_setup():
 	rng.seed = hash(str(GameState.game_seed) + "matching")
 	_make_pairs()
 	_assign_traits()
 	_assign_compatability()
+
+	match_selections = {
+		0: CYBORGS[0],
+		1: CYBORGS[1],
+		2: CYBORGS[2],
+		3: CYBORGS[3],
+		4: CYBORGS[4],
+		5: CYBORGS[5],
+	}
 
 
 func _make_pairs():
@@ -168,5 +177,4 @@ func _assign_compatability():
 				compatible.append(partner)
 		compatability[cyborg] = compatible
 
-
-#region Matching setup functions
+#endregion

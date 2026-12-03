@@ -135,6 +135,12 @@ id = "elevator_to_meadow"
 position = Vector2(716, 129)
 polygon = PackedVector2Array(-882, -530, -405, -530, -404, 201, -890, 199)
 
+[node name="Label" type="Label" parent="." index="4" unique_id=1340616425]
+offset_right = 40.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 64
+text = "Elevator"
+
 [connection signal="clicked" from="Hotspots/Phone" to="." method="_on_phone_clicked"]
 
 [editable path="Hotspots/Phone"]

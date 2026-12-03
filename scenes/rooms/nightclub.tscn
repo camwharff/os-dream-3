@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://hdoxr2lk87do"]
 
 [ext_resource type="PackedScene" uid="uid://802wkth0154l" path="res://scenes/components/room_base.tscn" id="1_bmyai"]
+[ext_resource type="Script" uid="uid://cauio7ykbv35c" path="res://scenes/rooms/nightclub.gd" id="2_nufwx"]
 [ext_resource type="PackedScene" uid="uid://c62nlaubrabif" path="res://scenes/components/hotspot.tscn" id="2_r0rfc"]
 [ext_resource type="PackedScene" uid="uid://dsqbxv23ax7te" path="res://scenes/components/door.tscn" id="3_nufwx"]
 [ext_resource type="PackedScene" uid="uid://bxei50psjh3r6" path="res://scenes/components/sun_clock.tscn" id="4_r0rfc"]
+[ext_resource type="PackedScene" uid="uid://b3aah1u5j5h5n" path="res://scenes/components/npc.tscn" id="5_fyrs8"]
+[ext_resource type="Texture2D" uid="uid://ydkp8a1s51ix" path="res://assets/art/portraits/bartender.png" id="6_ng653"]
 
 [sub_resource type="Gradient" id="Gradient_wlyj1"]
 colors = PackedColorArray(0.5019608, 0.6156863, 0.5019608, 1, 0.5019608, 0.6156863, 0.5019608, 1)
@@ -18,6 +21,7 @@ height = 1080
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6trje"]
 
 [node name="Nightclub" unique_id=715117117 instance=ExtResource("1_bmyai")]
+script = ExtResource("2_nufwx")
 
 [node name="Background" parent="." index="0" unique_id=1059919827]
 position = Vector2(960, 540)
@@ -51,8 +55,27 @@ position = Vector2(1, -4.499981)
 scale = Vector2(105.5, 192.99997)
 texture = SubResource("PlaceholderTexture2D_6trje")
 
+[node name="Bartender" parent="Hotspots" parent_id_path=PackedInt32Array(1890748927) index="2" unique_id=868817815 instance=ExtResource("5_fyrs8")]
+dialogue_index = 0
+id = "boss"
+
+[node name="Sprite2D" parent="Hotspots/Bartender" index="0" unique_id=1745951180]
+position = Vector2(1433.9999, 505.99997)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_ng653")
+
+[node name="CollisionPolygon2D" parent="Hotspots/Bartender" index="1" unique_id=2055068483]
+polygon = PackedVector2Array(1219, 218, 1648, 224, 1651, 792, 1224, 792)
+
 [node name="SunClock" parent="." index="2" unique_id=2124473702 instance=ExtResource("4_r0rfc")]
 position = Vector2(1083, 310)
 
+[node name="Label" type="Label" parent="." index="3" unique_id=1552499180]
+offset_right = 40.0
+offset_bottom = 17.0
+theme_override_font_sizes/font_size = 64
+text = "Nightclub"
+
 [editable path="Hotspots/Barrel"]
 [editable path="Hotspots/Courtyard"]
+[editable path="Hotspots/Bartender"]

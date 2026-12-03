@@ -36,10 +36,14 @@ Dimmer="*uid://7ea7r8kluagt"
 [dialogic]
 
 directories/dch_directory={
+"bartender": "res://data/npcs/bartender.dch",
 "boss": "res://data/npcs/boss.dch",
 "gogi": "res://data/npcs/gogi.dch"
 }
 directories/dtl_directory={
+"bartender_mid_puzzle": "res://data/dialogue/bartender_mid_puzzle.dtl",
+"bartender_post_puzzle": "res://data/dialogue/bartender_post_puzzle.dtl",
+"bartender_start": "res://data/dialogue/bartender_start.dtl",
 "boss_assignment": "res://data/dialogue/boss_assignment.dtl",
 "boss_finished": "res://data/npcs/boss_finished.dtl",
 "boss_post": "res://data/npcs/boss_post.dtl",

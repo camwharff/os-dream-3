@@ -12,7 +12,7 @@ const PUZZLE_ID := "matching"
 
 @onready var result_delay: float = PuzzleManager.result_delay
 @onready var compatability: Dictionary = PuzzleManager.compatability
-@onready var cyborg_list: Array[String] = PuzzleManager.cyborg_list
+@onready var cyborg_list: Array[String] = PuzzleManager.CYBORGS
 @onready var match_selections: Dictionary = PuzzleManager.match_selections
 
 var finished: bool = false
@@ -34,7 +34,7 @@ func _setup_options():
 				"res://assets/art/portraits/%s_square.jpg" % cyborg_list[j]
 			)
 			button.add_icon_item(portrait, cyborg_list[j], j)
-		button.select(i)
+		button.select(cyborg_list.find(match_selections[i]))
 
 #endregion
 
@@ -49,6 +49,7 @@ func _finish(passed: bool):
 		print("you failed")
 	await get_tree().create_timer(result_delay).timeout
 	_conclude(PUZZLE_ID, passed)
+	PuzzleManager.matching_complete.emit()
 	Dialogic.start("matching_finished")
 	queue_free()
 
